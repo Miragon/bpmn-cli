@@ -1,4 +1,5 @@
 import { type BpmnElement, BpmnError, type ChangeSet, IdRequests, Kinds, Triggers } from '../../model/index.js';
+import { ElementContainment } from '../containers/ElementContainment.js';
 import type { EditSession } from '../session/EditSession.js';
 
 export type RootRefType = 'bpmn:Message' | 'bpmn:Error' | 'bpmn:Signal' | 'bpmn:Escalation';
@@ -13,7 +14,7 @@ export class RootElements {
 
   constructor(private readonly edit: EditSession) {}
 
-  ensure(type: RootRefType, nameOrId: string, extra: Record<string, string | undefined> = {}): { el: BpmnElement; created: boolean } {
+  ensure(type: RootRefType, nameOrId: string, extra: Record<string, string | undefined> = {}, user?: BpmnElement): { el: BpmnElement; created: boolean } {
     const document = this.edit.document;
     const key = nameOrId.trim();
     if (!key) {
@@ -26,6 +27,8 @@ export class RootElements {
       el = document.tree.create(type, { id: this.edit.allocator.allocate(IdRequests.typeRequest(type, { name: key })).id, name: key });
       document.tree.definitions.add('rootElements', el);
       created = true;
+    } else {
+      this.assertNoSharedCodeChange(el, extra, user);
     }
     for (const [prop, value] of Object.entries(extra)) {
       if (value !== undefined) {
@@ -34,6 +37,23 @@ export class RootElements {
     }
     document.tree.invalidate();
     return { el, created };
+  }
+
+  private assertNoSharedCodeChange(root: BpmnElement, extra: Record<string, string | undefined>, user: BpmnElement | undefined): void {
+    const changed = Object.entries(extra).find(([prop, value]) => value !== undefined && (value || undefined) !== root.get(prop));
+    const others = new ElementContainment(this.edit.document.tree.definitions)
+      .referencesToAny(new Set([root]))
+      .map(({ holder }) => holder.parent)
+      .filter((event): event is BpmnElement => !!event && event !== user);
+    if (!changed || !others.length) {
+      return;
+    }
+    const ids = others.map(({ id }) => id);
+    throw BpmnError.model('E_INVALID_VALUE', `${root.id} is also used by ${ids.join(', ')}; its ${changed[0]} would change for them too`, {
+      element: root.id,
+      related: ids,
+      hint: `Change it for all of them: \`bpmn set <file> ${root.id} ${changed[0]}=<value>\`; or give this event another name.`,
+    });
   }
 
   ensureMessage(name: string, changes: ChangeSet): BpmnElement {

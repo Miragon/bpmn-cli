@@ -28,11 +28,12 @@ describe('RootElements', () => {
   });
 
   it('writes a code and clears one given empty, and skips one not given', async () => {
-    const { roots } = await editing();
+    const { document, roots } = await editing();
+    const user = document.tree.require('end_escalation');
 
-    expect(roots.ensure('bpmn:Error', 'Late', { errorCode: 'E2' }).el.get('errorCode')).toBe('E2');
-    expect(roots.ensure('bpmn:Error', 'Late', { errorCode: undefined }).el.get('errorCode')).toBe('E2');
-    expect(roots.ensure('bpmn:Error', 'Late', { errorCode: '' }).el.get('errorCode')).toBeUndefined();
+    expect(roots.ensure('bpmn:Escalation', 'Up', { escalationCode: 'E2' }, user).el.get('escalationCode')).toBe('E2');
+    expect(roots.ensure('bpmn:Escalation', 'Up', { escalationCode: undefined }, user).el.get('escalationCode')).toBe('E2');
+    expect(roots.ensure('bpmn:Escalation', 'Up', { escalationCode: '' }, user).el.get('escalationCode')).toBeUndefined();
   });
 
   it('reports a message it had to create, and none it found', async () => {

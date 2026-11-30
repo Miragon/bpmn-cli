@@ -102,7 +102,7 @@ export class EventDefinitions {
     const type = Triggers.TABLE[trigger].definition;
     if (EventDefinitions.isRefTrigger(trigger)) {
       const name = EventDefinitions.rootName(trigger, opts);
-      return tree.build(type, name ? { [EventDefinitions.REF_TRIGGERS[trigger].prop]: this.rootElement(trigger, name, opts) } : {});
+      return tree.build(type, name ? { [EventDefinitions.REF_TRIGGERS[trigger].prop]: this.rootElement(trigger, name, opts, event) } : {});
     }
     switch (trigger) {
       case 'timer':
@@ -148,9 +148,9 @@ export class EventDefinitions {
     }
   }
 
-  private rootElement(trigger: RefTrigger, name: string, opts: TriggerOptions): BpmnElement {
+  private rootElement(trigger: RefTrigger, name: string, opts: TriggerOptions, event: BpmnElement | undefined): BpmnElement {
     const { type, code } = EventDefinitions.REF_TRIGGERS[trigger];
-    return new RootElements(this.edit).ensure(type, name, code ? { [code]: opts[code] } : {}).el;
+    return new RootElements(this.edit).ensure(type, name, code ? { [code]: opts[code] } : {}, event).el;
   }
 
   private updateReference(def: BpmnElement, trigger: RefTrigger, opts: TriggerOptions): void {
@@ -158,7 +158,10 @@ export class EventDefinitions {
     const { prop, code } = EventDefinitions.REF_TRIGGERS[trigger];
     if (name === undefined) {
       if (code && opts[code] === '') {
-        def.get<BpmnElement | undefined>(prop)?.set(code, undefined);
+        const root = def.get<BpmnElement | undefined>(prop);
+        if (root) {
+          this.rootElement(trigger, root.id, opts, def.parent);
+        }
       }
       return;
     }
@@ -166,7 +169,7 @@ export class EventDefinitions {
       def.set(prop, undefined);
       return;
     }
-    const el = this.rootElement(trigger, name, opts);
+    const el = this.rootElement(trigger, name, opts, def.parent);
     if (def.get<BpmnElement | undefined>(prop) !== el) {
       def.set(prop, el);
     }

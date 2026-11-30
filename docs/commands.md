@@ -92,9 +92,9 @@ when missing. Full lists: `bpmn guide kinds triggers`.
 | --- | --- |
 | `message` | `message=<name>`; leave it out on `add` (or `--unset message` on `set`) for no `messageRef` (connector-implemented throw events) |
 | `timer` | `timer=<iso>`: `PT5M` a duration, `R/PT1H` a cycle, a date a date |
-| `error` | `error=<name>`, `errorCode=<code>` |
+| `error` | `error=<name>`, `errorCode=<code>`; a code that would change for other events that use the error is refused (`bpmn set <file> <errorId> errorCode=<code>` changes it for all) |
 | `signal` | `signal=<name>` |
-| `escalation` | `escalation=<name>`, `escalationCode=<code>` |
+| `escalation` | `escalation=<name>`, `escalationCode=<code>`; refused like `errorCode` when other events use the escalation |
 | `conditional` | `when=<expr>` |
 | `link` | `link=<name>` |
 | `none`, `compensate`, `terminate`, `cancel` | none |

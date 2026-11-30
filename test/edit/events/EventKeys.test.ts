@@ -53,11 +53,15 @@ describe('EventKeys', () => {
     expect(alias.changes.changed[0]?.detail).toBe('trigger=message');
   });
 
-  it('removes the code of the error it references and keeps the error', async () => {
-    const { document } = await writing('end_error', { errorCode: '' });
+  it('refuses to remove the code of an error that another event uses', async () => {
+    await expect(writing('end_error', { errorCode: '' })).rejects.toMatchObject({ code: 'E_INVALID_VALUE' });
+  });
 
-    expect(document.tree.require('Error_late').get('errorCode')).toBeUndefined();
-    expect(document.tree.require('end_error').list('eventDefinitions')[0]?.get('errorRef')).toBe(document.tree.require('Error_late'));
+  it('removes the code of the escalation it references and keeps the escalation', async () => {
+    const { document } = await writing('end_escalation', { escalationCode: '' });
+
+    expect(document.tree.require('Escalation_up').get('escalationCode')).toBeUndefined();
+    expect(document.tree.require('end_escalation').list('eventDefinitions')[0]?.get('escalationRef')).toBe(document.tree.require('Escalation_up'));
   });
 
   it('removes the error it references and keeps the error another event still references', async () => {
