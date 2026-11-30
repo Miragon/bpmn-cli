@@ -42,12 +42,30 @@ describe('LaneRowPacking', () => {
   it('puts a branch entered from a lane below at the bottom of its lane', () => {
     const rowsOf = sketched(
       [
-        [['main', 0, 0], ['mainEnd', 0, 3], ['side', 1, 2], ['raised', 2, 6]],
+        [['main', 0, 0], ['mainEnd', 0, 3], ['side', 1, 5], ['raised', 2, 6]],
         [['below', 0, 5]],
       ],
       [['below', 'raised']],
     );
 
-    expect(rowsOf(0)).toEqual([['main', 'mainEnd'], ['side'], ['raised']]);
+    expect(rowsOf(0)).toEqual([['main', 'mainEnd', 'side'], ['raised']]);
+  });
+
+  it('lifts a lone branch from below into the lowest row when its columns are free', () => {
+    const rowsOf = sketched([[['main', 0, 0], ['mainEnd', 0, 1], ['lone', 1, 3]], [['below', 0, 2]]], [['below', 'lone']]);
+
+    expect(rowsOf(0)).toEqual([['main', 'mainEnd', 'lone']]);
+  });
+
+  it('keeps a branch from below out of a row its flow would rise through', () => {
+    const rowsOf = sketched(
+      [
+        [['main', 0, 0], ['mainEnd', 0, 1], ['other', 1, 1], ['otherEnd', 1, 2], ['lone', 2, 3]],
+        [['below', 0, 2]],
+      ],
+      [['below', 'lone']],
+    );
+
+    expect(rowsOf(0)).toEqual([['main', 'mainEnd'], ['other', 'otherEnd'], ['lone']]);
   });
 });

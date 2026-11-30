@@ -15,6 +15,11 @@ export class LaneRowPacking {
     return low <= otherHigh && otherLow <= high;
   }
 
+  private static withSources([low, high]: Span, branch: readonly GNode[]): Span {
+    const layers = branch.flatMap((node) => LaneRowPacking.forward(node.in).map((edge) => (edge.source.host ?? edge.source).layer));
+    return [Math.min(low, ...layers), Math.max(high, ...layers)];
+  }
+
   private static forward(edges: readonly GEdge[]): GEdge[] {
     return edges.filter((edge) => !edge.back);
   }
@@ -24,7 +29,17 @@ export class LaneRowPacking {
     const branches = rows.map((row) => lane.nodes.filter((node) => node.row === row));
     const fromBelow = branches.filter((branch) => this.isEnteredFromBelow(branch, lane));
     const others = branches.filter((branch) => !fromBelow.includes(branch));
-    return [...this.packed(others, lane), ...this.packed([...fromBelow].reverse(), lane).reverse()];
+    const upper = this.packed(others, lane);
+    const lowest = upper.at(-1);
+    const spans = new Map(fromBelow.map((branch) => [branch, LaneRowPacking.withSources(this.spanOf(branch, lane), branch)]));
+    const alone = (branch: GNode[]): boolean => [...spans].every(([other, span]) => other === branch || !LaneRowPacking.meets(span, spans.get(branch)!));
+    const lifted = lowest ? fromBelow.filter((branch) => alone(branch) && !lowest.spans.some((taken) => LaneRowPacking.meets(spans.get(branch)!, taken))) : [];
+    for (const branch of lifted) {
+      lowest!.spans.push(spans.get(branch)!);
+      lowest!.nodes.push(...branch);
+    }
+    const lower = this.packed(fromBelow.filter((branch) => !lifted.includes(branch)).reverse(), lane).reverse();
+    return [...upper, ...lower].map((slot) => slot.nodes);
   }
 
   private laneIndexOf(node: GNode): number {
@@ -37,7 +52,7 @@ export class LaneRowPacking {
     return sources.length > 0 && sources.every((source) => this.laneIndexOf(source) > laneIndex);
   }
 
-  private packed(branches: readonly GNode[][], lane: LaneBand): GNode[][] {
+  private packed(branches: readonly GNode[][], lane: LaneBand): Slot[] {
     const slots: Slot[] = [];
     for (const branch of branches) {
       const span = this.spanOf(branch, lane);
@@ -46,7 +61,7 @@ export class LaneRowPacking {
       slot.spans.push(span);
       slot.nodes.push(...branch);
     }
-    return slots.map((slot) => slot.nodes);
+    return slots;
   }
 
   private spanOf(branch: readonly GNode[], lane: LaneBand): Span {
