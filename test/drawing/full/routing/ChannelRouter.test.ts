@@ -55,17 +55,6 @@ describe('ChannelRouter', () => {
     expect(new Polyline(loop).hitsAny([scope.at('b').box], [])).toBe(false);
   });
 
-  it('starts a loop that leaves a gateway beside its tip on the diamond, not on its box', () => {
-    const scope = new ScopeSketch().node('task', 'a', 0, 0).node('gateway', 'g', 200, 15).node('task', 'b', 400, 0).node('task', 'c', 400, 150);
-    scope.flow('a', 'g').flow('g', 'b').flow('g', 'c').flow('g', 'a', { back: true });
-
-    new ChannelRouter(scope.layout()).route();
-
-    const [start] = scope.edge('g', 'a').points;
-    expect(start!.y).not.toBe(scope.at('g').box.center.y);
-    expect(Math.abs(scope.at('g').outline!.gapTo(start!))).toBeLessThanOrEqual(1);
-  });
-
   it('gives a nested loop the inner channel, as narrow spans route first', () => {
     const scope = new ScopeSketch().node('task', 'a', 0, 0).node('task', 'b', 200, 0).node('task', 'c', 400, 0).node('task', 'd', 600, 0).flow('a', 'b').flow('b', 'c').flow('c', 'd').flow('c', 'b', { back: true }).flow('d', 'a', { back: true });
 

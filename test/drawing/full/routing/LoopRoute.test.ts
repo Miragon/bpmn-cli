@@ -42,6 +42,17 @@ describe('LoopRoute', () => {
     expect(points.at(-1)).toMatchObject({ x: 0, y: 25 });
   });
 
+  it('leaves a gateway through a tip, also when its bottom tip is taken', () => {
+    const scope = new ScopeSketch().node('task', 'a', 0, 0).node('gateway', 'split', 300, 15).flow('split', 'a', { back: true });
+    const area = new RoutingArea(scope.layout());
+    area.usedBottom.take(scope.at('split'), 325, true);
+
+    const [start] = new LoopRoute(area, scope.edge('split', 'a')).route().points;
+
+    expect(start!.x).toBe(scope.at('split').box.center.x);
+    expect([scope.at('split').box.y, scope.at('split').box.bottom]).toContain(start!.y);
+  });
+
   it('runs a loop into a target far below straight down', () => {
     const scope = new ScopeSketch().node('task', 'a', 300, 0).node('task', 'b', 0, 400).node('task', 'below_the_lane', -100, 500, { width: 600, height: 300 }).flow('a', 'b', { back: true });
     const layout = scope.layout();

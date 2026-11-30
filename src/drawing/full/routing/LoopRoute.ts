@@ -57,8 +57,12 @@ export class LoopRoute {
     return [new Point(x1, box.bottom), new Point(x1, loopY), new Point(x2, loopY), new Point(x2, box.bottom)];
   }
 
+  // A flow leaves an event or a gateway through a tip; off its row, the side of the box is beside the shape.
   private sideExits(sideY: number, channelY: number): PathEnd[] {
-    const { box } = this.source;
+    const { box, outline } = this.source;
+    if (outline) {
+      return [];
+    }
     const leftGap = box.x - this.columnGap;
     return [
       { points: [new Point(box.right, sideY), new Point(this.x2, sideY), new Point(this.x2, channelY)] },
