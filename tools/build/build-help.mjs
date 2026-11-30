@@ -34,7 +34,7 @@ const NESTED_HOSTS = {
 };
 
 const EXIT_MEANINGS = {
-  usage: 'usage: unknown command, flag, operation or key (`E_USAGE`)',
+  usage: 'usage: unknown command, flag, op or op field (`E_USAGE`)',
   model: 'model or validation error; `validate`: also an error of project lint',
   layout: 'layout error (`E_LAYOUT_*`)',
   io: 'file, parse or render error (`E_FILE_NOT_FOUND`, `E_PARSE`, `E_IMPORT_LOSSY`)',

@@ -159,8 +159,8 @@ error E_NOT_FOUND: No element with id "userTask_check" (did you mean: userTask_c
 | exit | meaning |
 | --- | --- |
 | 0 | ok, warnings allowed |
-| 1 | usage: unknown command, flag, operation or key |
-| 2 | model or validation error; on `validate`, also a bpmnlint error |
+| 1 | usage: unknown command, flag, operation or operation field |
+| 2 | model or validation error, such as a key the element does not take (`E_UNKNOWN_KEY`); on `validate`, also a bpmnlint error |
 | 3 | layout error (`E_LAYOUT_*`) |
 | 4 | file, parse or render error |
 | 5 | `validate --strict` found warnings |
