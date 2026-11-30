@@ -161,6 +161,14 @@ describe('ElementMove', () => {
     expect(changes.changed.at(-1)?.detail).toBe('moved onto Task_B (was Task_A)');
   });
 
+  it('moves a boundary event into the lane of its new host', async () => {
+    const document = await shop();
+
+    moved(document, { ids: ['Timer_A'], on: 'Task_B' });
+
+    expect(lanesOf(document, 'Timer_A')).toEqual(['Lane_Ops']);
+  });
+
   it('drops the flow of a boundary event it attaches inside a sub-process, and takes no lane there', async () => {
     const document = await shop();
 
