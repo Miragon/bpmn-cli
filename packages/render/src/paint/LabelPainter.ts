@@ -28,7 +28,8 @@ export class LabelPainter {
     const scale = Svg.FONT_SIZE / LabelPainter.EXTERNAL_SIZE;
     const first = TextMetrics.wrap(value, Math.max(LabelPainter.EXTERNAL_WIDTH, labelWidth) * scale);
     const widest = Math.ceil(Math.max(...first.map((text) => TextMetrics.width(text) / scale)) - 1e-9);
-    const lines = TextMetrics.wrap(value, widest * scale + 1e-6);
+    const narrowed = TextMetrics.wrap(value, widest * scale + 1e-6);
+    const lines = narrowed.length > first.length ? first : narrowed;
     const width = Math.max(...lines.map((text) => TextMetrics.width(text) / scale), 1);
     return {
       box: new Box(centerX - width / 2, top, width, lines.length * line),

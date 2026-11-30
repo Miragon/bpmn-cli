@@ -19,6 +19,13 @@ describe('LabelPainter', () => {
     expect(box.height).toBeCloseTo(3 * 13.2, 6);
   });
 
+  it('keeps a word whole when the label narrows to its widest line', () => {
+    const { svg } = painter.external('Flow_C', 'Fehlende Angaben', 100, 50);
+    expect(svg).toContain('>Fehlende');
+    expect(svg).toContain('>Angaben<');
+    expect(svg).not.toContain('>Fehlend<');
+  });
+
   it('starts a message label at the middle of its flow, 10 px below', () => {
     const { box, svg } = painter.message('Flow_B', 'Reminder', { x: 200, y: 100 });
     expect([box.x, box.y]).toEqual([200, 110]);
