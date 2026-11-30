@@ -84,13 +84,21 @@ describe('EventDefinitions', () => {
 
     events.setTrigger(document.tree.require('end_plain'), 'error', { error: 'Broken', errorCode: 'E9' });
     events.setTrigger(document.tree.require('throw_plain'), 'escalation', { escalation: 'Higher', escalationCode: 'E8' });
-    events.setTrigger(document.tree.require('end_error'), 'error', { error: 'Late', errorCode: 'E2' });
     events.setTrigger(document.tree.require('end_escalation'), 'escalation', { escalation: 'Up', escalationCode: 'E3' });
 
     expect(document.tree.rootElementsOfType('bpmn:Error').at(-1)?.get('errorCode')).toBe('E9');
     expect(document.tree.rootElementsOfType('bpmn:Escalation').at(-1)?.get('escalationCode')).toBe('E8');
-    expect(document.tree.require('Error_late').get('errorCode')).toBe('E2');
     expect(document.tree.require('Escalation_up').get('escalationCode')).toBe('E3');
+  });
+
+  it('refuses to change the code of an error that another event uses', async () => {
+    const { document, events } = await editing();
+
+    expect(() => events.setTrigger(document.tree.require('end_plain'), 'error', { error: 'Late', errorCode: 'E9' })).toThrow(
+      expect.objectContaining({ code: 'E_INVALID_VALUE', message: 'Error_late is also used by boundary_error, end_error; its errorCode would change for them too' }),
+    );
+    expect(() => events.setTrigger(document.tree.require('end_error'), 'error', { error: 'Late', errorCode: 'E9' })).toThrow(expect.objectContaining({ code: 'E_INVALID_VALUE' }));
+    expect(document.tree.require('Error_late').get('errorCode')).toBe('E1');
   });
 
   it('builds a condition around its expression', async () => {
