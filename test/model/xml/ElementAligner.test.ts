@@ -22,6 +22,15 @@ describe('ElementAligner', () => {
     expect(pairs('<r><a id="1"/><a id="1"/></r>', '<r><a id="1"/></r>', false)).toEqual([]);
   });
 
+  it('pairs an element whose id changed with its same-named sibling, below it too', () => {
+    expect(pairs('<r><a id="1"><b id="2"/></a></r>', '<r><a id="9"><b id="2"/></a></r>', false)).toEqual(
+      expect.arrayContaining([
+        ['<a id="1"><b id="2"/></a>', '<a id="9"><b id="2"/></a>'],
+        ['<b id="2"/>', '<b id="2"/>'],
+      ]),
+    );
+  });
+
   it('pairs elements without id by name and order', () => {
     expect(pairs('<r><a x="1"/><a x="2"/><b/></r>', '<r><a x="3"/></r>', false)).toEqual([['<a x="1"/>', '<a x="3"/>']]);
   });

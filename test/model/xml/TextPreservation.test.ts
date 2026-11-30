@@ -17,6 +17,16 @@ describe('TextPreservation', () => {
     expect(await new TextPreservation(original, baseline, baseline).result()).toEqual({ xml: original, mode: 'unchanged', droppedComments: 0 });
   });
 
+  it('keeps comments and CDATA when the process id changes', async () => {
+    const baseline = await serialised(original);
+    const next = baseline.replaceAll('Process_Styled', 'P2');
+
+    const result = await new TextPreservation(original, baseline, next).result();
+
+    expect(result).toMatchObject({ mode: 'preserved', droppedComments: 0 });
+    expect(result.xml).toBe(original.replaceAll('Process_Styled', 'P2'));
+  });
+
   it('rewrites only the changed element', async () => {
     const baseline = await serialised(original);
     const next = baseline.replace(/name="[^"]+"/, 'name="Renamed"');
