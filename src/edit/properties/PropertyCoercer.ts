@@ -113,7 +113,7 @@ export class PropertyCoercer {
       return;
     }
     const catalog = PropertyCatalog.of(element);
-    const property = element.descriptor.propertiesByName?.[key];
+    const property = Object.hasOwn(element.descriptor.propertiesByName ?? {}, key) ? element.descriptor.propertiesByName?.[key] : undefined;
     if (!property || key === 'id') {
       throw catalog.unknownKey(key);
     }

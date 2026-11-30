@@ -119,6 +119,12 @@ describe('bpmn with its edit commands', () => {
     expect(await cli.run(['add', file, 'userTask', '--after', 'check', 'id=mine'])).toMatchObject({ exit: 2, stderr: expect.stringContaining('E_UNKNOWN_KEY') });
   });
 
+  it('answers E_UNKNOWN_KEY to a key that is a member of Object.prototype', async () => {
+    for (const words of [['set', file, 'check', 'constructor=y'], ['set', file, 'check', 'valueOf=z'], ['set', file, 'check', '--unset', 'hasOwnProperty']]) {
+      expect(await cli.run(words), words.slice(3).join(' ')).toMatchObject({ exit: 2, stderr: expect.stringContaining('E_UNKNOWN_KEY') });
+    }
+  });
+
   it('takes --bridge none and all, and nothing else', async () => {
     expect((await cli.run(['remove', file, 'check', '--bridge', 'maybe'])).stderr).toContain('Allowed choices are none, all');
     expect((await cli.run(['remove', file, 'gateway_join', '--bridge', 'all'])).exit).toBe(0);

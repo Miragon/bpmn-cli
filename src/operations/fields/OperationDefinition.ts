@@ -56,7 +56,7 @@ export abstract class OperationDefinition {
       return fields;
     }
     const keys = (fields['set'] as Record<string, string> | undefined) ?? {};
-    const both = (unset as string[]).find((key) => key in keys);
+    const both = (unset as string[]).find((key) => Object.hasOwn(keys, key));
     if (both !== undefined) {
       throw operation.fail((key) => `${both} is in ${key('set')} and ${key('unset')}`, 'Set it or remove it, not both.');
     }
