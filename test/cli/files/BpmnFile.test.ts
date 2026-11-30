@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -70,6 +70,29 @@ describe('BpmnFile', () => {
     expect(readFileSync(path, 'utf8')).toBe('x');
     await expect(fileWith('').write(folder, 'x')).rejects.toMatchObject({ code: 'E_IO' });
     expect(readdirSync(join(folder, '..')).filter((name) => name.endsWith('.tmp') && name.includes('bpmn-file'))).toEqual([]);
+  });
+
+  it('writes the target of a symlink and keeps the link', async () => {
+    const target = join(folder, 'm.bpmn');
+    const link = join(folder, 'links', 'link.bpmn');
+    mkdirSync(join(folder, 'links'));
+    writeFileSync(target, 'old');
+    symlinkSync(target, link);
+
+    await fileWith('').write(link, 'new');
+
+    expect(lstatSync(link).isSymbolicLink()).toBe(true);
+    expect(readFileSync(target, 'utf8')).toBe('new');
+  });
+
+  it('keeps the mode of the file it replaces', async () => {
+    const path = join(folder, 'a.bpmn');
+    writeFileSync(path, 'old');
+    chmodSync(path, 0o600);
+
+    await fileWith('').write(path, 'new');
+
+    expect(statSync(path).mode & 0o777).toBe(0o600);
   });
 
   it('refuses a new file over one that exists', async () => {
