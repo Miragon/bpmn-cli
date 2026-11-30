@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Point } from '../../../support/ModelValues.js';
 import { ScopeSketch } from '../../../support/ScopeSketch.js';
 
 describe('GNode', () => {
@@ -12,6 +13,15 @@ describe('GNode', () => {
     const scope = new ScopeSketch().node('start', 's', 0, 0).node('end', 'e', 100, 0).node('event', 'i', 200, 0).node('task', 't', 300, 0);
 
     expect(['s', 'e', 'i', 't'].map((id) => scope.at(id).isEvent)).toEqual([true, true, true, false]);
+  });
+
+  it('draws events as circles and gateways as diamonds inside their boxes, tasks as their boxes', () => {
+    const scope = new ScopeSketch().node('start', 's', 0, 0).node('gateway', 'g', 100, 0).node('task', 't', 200, 0);
+    const corner = (id: string) => new Point(scope.at(id).box.right, scope.at(id).box.bottom);
+
+    expect(scope.at('s').outline!.gapTo(corner('s'))).toBeGreaterThan(0);
+    expect(scope.at('g').outline!.gapTo(corner('g'))).toBeGreaterThan(0);
+    expect(scope.at('t').outline).toBeUndefined();
   });
 
   it('keeps the boundary events of a collapsed sub-process left, not of an expanded one', () => {

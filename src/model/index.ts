@@ -2,6 +2,7 @@ export { Box } from './geometry/Box.js';
 export { BoxBorder } from './geometry/BoxBorder.js';
 export { Interval } from './geometry/Interval.js';
 export { Point } from './geometry/Point.js';
+export { RoundOutline } from './geometry/RoundOutline.js';
 export { Polyline } from './geometry/Polyline.js';
 export { Samples } from './geometry/Samples.js';
 export { Segment } from './geometry/Segment.js';

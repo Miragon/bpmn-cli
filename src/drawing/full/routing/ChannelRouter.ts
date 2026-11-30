@@ -37,6 +37,16 @@ export class ChannelRouter {
     return keepsBoundaryLeft ? centerX + ChannelRouter.DATA_OFFSET : centerX - ChannelRouter.DATA_OFFSET;
   }
 
+  // A route meets a node on its box; an event or a gateway is drawn smaller than that box.
+  private static docked({ source, target }: GEdge, points: readonly Point[]): Point[] {
+    if (points.length < 2) {
+      return [...points];
+    }
+    const first = source.outline?.reach(points[0]!, points[1]!) ?? points[0]!;
+    const last = target.outline?.reach(points.at(-1)!, points.at(-2)!) ?? points.at(-1)!;
+    return [first, ...points.slice(1, -1), last];
+  }
+
   route(): void {
     const { layout, area } = this;
     for (const edge of [...this.forwardFlows(), ...this.loops()]) {
@@ -111,7 +121,7 @@ export class ChannelRouter {
   private routeEdge(edge: GEdge): void {
     const { area } = this;
     const route = this.routeOf(edge);
-    edge.points = new Polyline(route.points).rounded();
+    edge.points = new Polyline(ChannelRouter.docked(edge, route.points)).rounded();
     edge.runsBelow = route.runsBelow;
     edge.runsAbove = route.runsAbove;
     area.record(edge, route.runsAbove);

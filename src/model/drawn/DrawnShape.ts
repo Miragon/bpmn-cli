@@ -1,5 +1,6 @@
 import type { BpmnElement } from '../document/BpmnElement.js';
 import type { Box } from '../geometry/Box.js';
+import { RoundOutline } from '../geometry/RoundOutline.js';
 
 export type ShapeDrawing = Pick<DrawnShape, 'id' | 'el' | 'bounds'> & Partial<Pick<DrawnShape, 'expanded' | 'label'>>;
 
@@ -24,6 +25,13 @@ export class DrawnShape {
 
   isAttachedTo(other: DrawnShape): boolean {
     return this.isBoundary && this.hostId === other.id;
+  }
+
+  get outline(): RoundOutline | undefined {
+    if (this.el.is('bpmn:Event')) {
+      return RoundOutline.circle(this.bounds);
+    }
+    return this.el.is('bpmn:Gateway') ? RoundOutline.diamond(this.bounds) : undefined;
   }
 
   get isLabelledOutside(): boolean {

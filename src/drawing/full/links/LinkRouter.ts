@@ -87,7 +87,7 @@ export class LinkRouter {
       for (const link of artifact.links) {
         const other = link.from === artifact ? link.to : link.from;
         const note = Semantics.isAnnotationLine(link.el);
-        const path = this.pathOf(artifact, other, note, LinkRouter.linesOf(note, !!other.flow, flows, drawn, notes, other.box));
+        const path = this.dockedOn(other, this.pathOf(artifact, other, note, LinkRouter.linesOf(note, !!other.flow, flows, drawn, notes, other.box)));
         link.points = LinkRouter.rounded(link.from === artifact ? path : [...path].reverse());
         const segments = new Polyline(link.points).segments();
         if (note) {
@@ -97,6 +97,14 @@ export class LinkRouter {
         }
       }
     }
+  }
+
+  private dockedOn(other: LinkEnd, path: readonly Point[]): Point[] {
+    const outline = this.nodeAt(other)?.outline;
+    if (!outline || path.length < 2) {
+      return [...path];
+    }
+    return [...path.slice(0, -1), outline.reach(path.at(-1)!, path.at(-2)!)];
   }
 
   private nodeAt(other: LinkEnd): GNode | undefined {
