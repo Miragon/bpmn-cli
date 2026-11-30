@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { BpmnError } from '../../api/index.js';
 
@@ -69,11 +69,16 @@ export class BpmnFile {
   }
 
   async write(path: string, content: string | Uint8Array): Promise<void> {
-    const staged = join(dirname(path), `.${basename(path)}.${process.pid}.tmp`);
+    const target = await realpath(path).catch(() => path);
+    const mode = (await stat(target).catch(() => undefined))?.mode;
+    const staged = join(dirname(target), `.${basename(target)}.${process.pid}.tmp`);
     try {
-      await mkdir(dirname(path), { recursive: true });
+      await mkdir(dirname(target), { recursive: true });
       await writeFile(staged, content);
-      await rename(staged, path);
+      if (mode !== undefined) {
+        await chmod(staged, mode);
+      }
+      await rename(staged, target);
     } catch (error) {
       await rm(staged, { force: true });
       const reason = (error as NodeJS.ErrnoException).code === 'EISDIR' ? 'it is a directory' : (error as Error).message;
