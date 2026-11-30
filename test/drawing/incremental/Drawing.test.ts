@@ -128,6 +128,16 @@ describe('Drawing', () => {
     expect(after.routes.detachedEnds(plane.edges.get('F2')!)).toEqual([]);
   });
 
+  it('settles: reroutes a line left behind by a shape that moved but still touches its box', async () => {
+    const { plane, drawing } = await drawingOf();
+    const before = new OperationBefore([drawing]);
+    plane.shapes.get('S')!.bounds.translate(0, 12);
+    const rerouted = drawing.settle(before);
+
+    expect(rerouted).toEqual(['F1']);
+    expect(plane.edges.get('F1')!.points[0]!.y).toBe(plane.shapes.get('S')!.bounds.center.y);
+  });
+
   it('settles: keeps a line that a resized shape still reaches', async () => {
     const { plane, drawing } = await drawingOf();
     const before = new OperationBefore([drawing]);
