@@ -154,7 +154,7 @@ export class PropertyEditor {
 
   private applyKey(element: BpmnElement, key: string, given: string, changes: ChangeSet): void {
     const value = key.includes(':') ? new PropertyCoercer(this.edit).vendorValue(element, key, given) : given;
-    const writer = this.writers[key];
+    const writer = Object.hasOwn(this.writers, key) ? this.writers[key] : undefined;
     if (writer) {
       if (writer(element, value, key, changes) === 'recorded by the key') {
         return;
