@@ -240,7 +240,7 @@ export class ElementTypeChange {
   private carryProperties(el: BpmnElement, next: BpmnElement, to: KindDefinition, changes: ChangeSet): void {
     const nextProps = next.descriptor.propertiesByName ?? {};
     for (const property of el.descriptor.properties ?? []) {
-      const value = el.peek(property.name);
+      const value = Object.hasOwn(el.raw, property.name) ? el.peek(property.name) : undefined;
       if (property.name === 'id' || ElementTypeChange.isUnset(value) || ElementTypeChange.isReappliedKindProp(property.name)) {
         continue;
       }
