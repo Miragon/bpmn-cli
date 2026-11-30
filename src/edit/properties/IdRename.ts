@@ -25,9 +25,10 @@ export class IdRename {
       DrawingIdStyle.followRename(document.tree.definitions, el, old, newId, document.ids.registry);
     }
     const vendorRefs = CAMUNDA.idReferenceAttrs().filter((reference) => el.is(reference.target));
+    const isProcess = el.is('bpmn:Process');
     for (const element of new ElementWalk(document.tree.definitions).depthFirst()) {
-      if (element.is('bpmn:CallActivity') && element.get<string | undefined>('calledElement') === old) {
-        element.set('calledElement', newId);
+      if (isProcess) {
+        this.followCall(element, old, newId);
       }
       if (element.descriptor.isGeneric) {
         this.followInGeneric(element, old, newId, vendorRefs);
@@ -36,10 +37,16 @@ export class IdRename {
     document.tree.invalidate();
   }
 
-  private followInGeneric(element: BpmnElement, old: string, newId: string, vendorRefs: VendorIdReference[]): void {
+  private followCall(element: BpmnElement, old: string, newId: string): void {
+    if (element.is('bpmn:CallActivity') && element.get<string | undefined>('calledElement') === old) {
+      element.set('calledElement', newId);
+    }
     if (element.type === 'zeebe:calledElement' && element.peek('processId') === old) {
       element.set('processId', newId);
     }
+  }
+
+  private followInGeneric(element: BpmnElement, old: string, newId: string, vendorRefs: VendorIdReference[]): void {
     if (!vendorRefs.length) {
       return;
     }
