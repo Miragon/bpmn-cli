@@ -20,6 +20,10 @@ describe('NewDocument', () => {
     expect(tree.processes()[0]!.name).toBe('Order to cash');
   });
 
+  it('refuses a name with a control character XML 1.0 forbids', () => {
+    expect(() => new NewDocument({ processName: 'x\x01y' }).create()).toThrow(expect.objectContaining({ code: 'E_USAGE' }));
+  });
+
   it('takes an explicit process id, the definitions speaking like it', () => {
     const { tree } = new NewDocument({ processId: 'Process_shipping', executable: false }).create();
 

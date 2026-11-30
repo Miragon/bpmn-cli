@@ -42,6 +42,8 @@ bpmn connect order.bpmn gateway_invoiceOk serviceTask_bookInvoice name=yes condi
 
 `add` takes the name as a positional word, so `A=B` there is read as the key `A`: write a name that
 contains `=` as `name="A=B"`.
+A text or value with a control character that XML 1.0 forbids (such as `\x01`) is refused (`E_USAGE`); a tab
+or carriage return in an attribute is written as a character reference.
 
 A key the element does not take is refused (`E_UNKNOWN_KEY`) with the keys it does take; an unknown
 flag answers `E_USAGE`. Every write takes:

@@ -1,4 +1,5 @@
 import * as z from 'zod/mini';
+import { XmlCharacters } from '../../model/index.js';
 import { SpaceAmount } from './SpaceAmount.js';
 
 export type SpaceSize = number | string;
@@ -8,14 +9,14 @@ export class FieldValues {
   private static readonly SIZE = /^\s*-?\s*(\d*\s*(cols?|columns?|rows?)|0*[1-9]\d*\s*px|0*[1-9]\d*)\s*$/i;
   private static readonly SIZE_DEMAND = 'must be "column", "row", a number of them ("2col", "3rows") or pixels (an integer, "80px"); negative ("-column", "-2col", -80) closes space';
 
-  static readonly text = z.string('must be a string');
+  static readonly text = z.string('must be a string').check(z.refine((value) => !XmlCharacters.forbids(value), XmlCharacters.FORBIDDEN_MESSAGE));
   static readonly reference = z.string('must be a string').check(z.regex(/\S/, 'must not be empty'));
   static readonly flag = z.boolean('must be a boolean');
   static readonly index = z.int('must be a non-negative integer').check(z.gte(0, 'must be a non-negative integer'));
   static readonly alias = z.string('must be a string').check(z.regex(FieldValues.ALIAS, 'must be an alias like "$check" ($ and a letter, then letters, digits, _ or -)'));
   static readonly keys = z.record(
     z.string().check(z.regex(/\S/)),
-    z.pipe(z.union([z.string(), z.number(), z.boolean()], 'must be a string (numbers and booleans are converted)'), z.transform(String)),
+    z.pipe(z.union([FieldValues.text, z.number(), z.boolean()], 'must be a string (numbers and booleans are converted)'), z.transform(String)),
     { error: (issue) => (issue.code === 'invalid_key' ? 'contains an empty key' : 'must be an object of key/value pairs') },
   );
   static readonly unsetKeys = z
