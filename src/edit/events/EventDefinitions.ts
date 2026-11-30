@@ -12,6 +12,8 @@ type RefTrigger = 'message' | 'error' | 'signal' | 'escalation';
 
 export class EventDefinitions {
   private static readonly EVENT_SUBPROCESS_ONLY: Trigger[] = ['error', 'escalation', 'compensate'];
+  private static readonly CYCLE = /^(R|=\s*cycle\(|@\w+$|[\d*?/,A-Z-]+(\s+[\d*?/,A-Z-]+){4,5}$)/i;
+  private static readonly DURATION = /^(P|=\s*duration\()/i;
   private static readonly TIMER_KINDS: readonly TimerKind[] = ['cycle', 'duration', 'date'];
   private static readonly REF_TRIGGERS: Record<RefTrigger, { prop: string; type: RootRefType; code?: 'errorCode' | 'escalationCode' }> = {
     message: { prop: 'messageRef', type: 'bpmn:Message' },
@@ -69,16 +71,16 @@ export class EventDefinitions {
       if (!(EventDefinitions.TIMER_KINDS as ReadonlyArray<string>).includes(override)) {
         throw BpmnError.model('E_INVALID_VALUE', `Unknown timer kind "${override}"; use one of ${EventDefinitions.TIMER_KINDS.join(', ')}`, {
           candidates: [...EventDefinitions.TIMER_KINDS],
-          hint: 'The value tells the kind: R... -> cycle, P... -> duration, else date.',
+          hint: 'The value tells the kind: R..., =cycle(...), @yearly or a cron expression -> cycle, P... or =duration(...) -> duration, else date.',
         });
       }
       return override as TimerKind;
     }
     const trimmed = value.trim();
-    if (/^R/i.test(trimmed)) {
+    if (EventDefinitions.CYCLE.test(trimmed)) {
       return 'cycle';
     }
-    if (/^P/i.test(trimmed)) {
+    if (EventDefinitions.DURATION.test(trimmed)) {
       return 'duration';
     }
     return 'date';

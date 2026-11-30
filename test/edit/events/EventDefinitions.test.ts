@@ -42,6 +42,14 @@ describe('EventDefinitions', () => {
   it.each([
     ['R/PT1H', undefined, 'timeCycle'],
     ['P1D', undefined, 'timeDuration'],
+    ['=duration("PT5M")', undefined, 'timeDuration'],
+    ['= duration(slaDays)', undefined, 'timeDuration'],
+    ['=cycle(duration("PT1H"))', undefined, 'timeCycle'],
+    ['0 0 9 * * *', undefined, 'timeCycle'],
+    ['@yearly', undefined, 'timeCycle'],
+    ['=myDueDate', undefined, 'timeDate'],
+    ['Mon Jan 1 2030 10:00:00', undefined, 'timeDate'],
+    ['0 0 9 ? * MON-FRI', undefined, 'timeCycle'],
     ['2030-01-01T00:00:00Z', undefined, 'timeDate'],
     ['${when}', 'duration', 'timeDuration'],
   ] as const)('reads %s with kind %s as the %s of a new timer', async (timer, timerKind, property) => {
