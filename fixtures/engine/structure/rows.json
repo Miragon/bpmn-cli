@@ -26,6 +26,7 @@
 {"model":"structure/link-catch-without-a-throw.bpmn","class":"ScopeChecks","name":"link catch without a throw","findings":[{"code":"W_UNREACHABLE","severity":"warning","element":"L"},{"code":"W_IMPLICIT_JOIN","severity":"warning","element":"End"}]},
 {"model":"structure/empty-ad-hoc-sub-process.bpmn","class":"ScopeChecks","name":"empty ad hoc sub process","findings":[]},
 {"model":"structure/sub-process-without-start-and-end.bpmn","class":"ScopeChecks","name":"sub process without start and end","findings":[{"code":"W_NO_START","severity":"warning","element":"Sub"},{"code":"W_NO_END","severity":"warning","element":"Sub"},{"code":"W_DEAD_END","severity":"warning","element":"A"}]},
+{"model":"structure/gateway-that-joins-and-forks.bpmn","class":"GatewayChecks","name":"gateway that joins and forks","findings":[{"code":"W_GATEWAY_JOIN_FORK","severity":"warning","element":"Check"}]},
 {"model":"structure/joining-parallel-gateway-with-a-name.bpmn","class":"GatewayChecks","name":"joining parallel gateway with a name","findings":[{"code":"W_NAMED_JOIN","severity":"warning","element":"Join"}]},
 {"model":"structure/event-gateway-to-a-task.bpmn","class":"GatewayChecks","name":"event gateway to a task","findings":[{"code":"E_INVALID_TARGET","severity":"error","element":"F4"},{"code":"W_EVENT_GATEWAY_TARGET","severity":"warning","element":"G"},{"code":"W_EVENT_GATEWAY_TARGET","severity":"warning","element":"G"},{"code":"W_IMPLICIT_JOIN","severity":"warning","element":"End"}]}
 ]

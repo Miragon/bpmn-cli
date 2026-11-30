@@ -192,6 +192,8 @@ export class ModelOperationRunner {
         return !!element && !element.is('bpmn:Gateway') && document.flows.outgoing(element).length > 1;
       case 'W_IMPLICIT_JOIN':
         return !!element && document.flows.incoming(element).length > 1;
+      case 'W_GATEWAY_JOIN_FORK':
+        return !!element && document.flows.joinsAndForks(element);
       default:
         return true;
     }

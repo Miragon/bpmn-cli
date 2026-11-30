@@ -10,6 +10,14 @@ describe('FlowGraph', () => {
     expect(flows.outgoing(gateway).map(({ id }) => id)).toEqual(['flow_yes', 'flow_no']);
   });
 
+  it('tells a gateway that joins and forks from one that only forks', async () => {
+    const mixed = await Fixtures.read('engine/structure/gateway-that-joins-and-forks.bpmn');
+    const forking = await Fixtures.read('model/events.bpmn');
+
+    expect(mixed.flows.joinsAndForks(mixed.tree.require('Check'))).toBe(true);
+    expect(forking.flows.joinsAndForks(forking.tree.require('gateway_choice'))).toBe(false);
+  });
+
   it('completes the flows of a file that never listed them', async () => {
     const { tree, flows } = await Fixtures.read('models/roundtrip/listless.bpmn');
     const flow = flows.sequenceFlows(tree.processes()[0]!)[0]!;

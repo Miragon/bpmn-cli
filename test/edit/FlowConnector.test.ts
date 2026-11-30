@@ -68,6 +68,12 @@ describe('FlowConnector', () => {
     expect(codes(changes)).toEqual([]);
   });
 
+  it('warns when a joining gateway now also forks', async () => {
+    const { changes } = await connect({ source: 'gateway_join', target: 'reject' });
+
+    expect(codes(changes)).toEqual(['W_GATEWAY_JOIN_FORK', 'W_IMPLICIT_JOIN']);
+  });
+
   it('lets a task loop back to itself and points to the loop marker', async () => {
     const { changes } = await connect({ source: 't_afterPlain', target: 't_afterPlain' }, 'edit/flows-bridge.bpmn');
 

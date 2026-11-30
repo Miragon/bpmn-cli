@@ -17,8 +17,22 @@ export class GatewayChecks {
       }
     }
     this.checkParallelName(node);
+    this.checkJoinFork(node, outgoing);
     this.checkIgnoredConditions(node, outgoing);
     this.checkEventGatewayTargets(node, outgoing);
+  }
+
+  private checkJoinFork(node: BpmnElement, outgoing: BpmnElement[]): void {
+    if (!this.document.flows.joinsAndForks(node)) {
+      return;
+    }
+    const incoming = this.document.flows.incoming(node);
+    const joinKind = node.is('bpmn:EventBasedGateway') ? 'exclusiveGateway' : Kinds.label(node);
+    const [first, ...others] = incoming.map((element) => ElementText.shownId(element));
+    this.findings.warning('W_GATEWAY_JOIN_FORK', `${this.findings.describe(node)} joins ${incoming.length} flows and forks into ${outgoing.length} (mixed gateway)`, ElementText.shownId(node), {
+      related: [first!, ...others],
+      hint: `Join in a gateway of its own: \`bpmn add <file> ${joinKind} --flow ${first}\`, then \`bpmn set <file> <flowId> target=<gatewayId>\` for ${others.join(', ')}.`,
+    });
   }
 
   private checkQuestionName(node: BpmnElement): void {

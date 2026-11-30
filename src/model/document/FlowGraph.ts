@@ -12,6 +12,10 @@ export class FlowGraph {
     return node.list('outgoing').filter((flow) => flow.is('bpmn:SequenceFlow'));
   }
 
+  joinsAndForks(node: BpmnElement): boolean {
+    return node.is('bpmn:Gateway') && this.incoming(node).length > 1 && this.outgoing(node).length > 1;
+  }
+
   sequenceFlows(scope: BpmnElement): BpmnElement[] {
     return scope.list('flowElements').filter((element) => element.is('bpmn:SequenceFlow'));
   }
