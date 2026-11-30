@@ -6,7 +6,7 @@ import { AnnotationSpots } from './AnnotationSpots.js';
 import { BoundaryNotes } from './BoundaryNotes.js';
 
 export class ScopeArtifactPlacer {
-  private static readonly DATA_APART = 10;
+  private static readonly DATA_APART = 20;
   private static readonly JOIN_RISE_ROOM = 6;
   private static readonly BELOW_NODE = 20;
   private static readonly BELOW_BOUNDARY_NODE = 24;
