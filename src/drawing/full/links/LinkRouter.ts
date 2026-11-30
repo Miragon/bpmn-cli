@@ -1,4 +1,4 @@
-import { Box, Point, Polyline, type Segment } from '../../../model/index.js';
+import { Box, BoxBorder, Point, Polyline, type Segment } from '../../../model/index.js';
 import { Semantics } from '../../plane/Semantics.js';
 import { RoutingArea } from '../routing/RoutingArea.js';
 import type { GArtifact, GNode, LaneBandInfo, LinkEnd, ScopeLayout } from '../scopes/GNode.js';
@@ -119,7 +119,8 @@ export class LinkRouter {
   private pathOf(artifact: GArtifact, other: LinkEnd, note: boolean, lines: Lines): Point[] {
     const { laneBands } = this.layout;
     const [artifactBox, targetBox] = [artifact.box, other.box];
-    const ends: LinkEnds = { artifactBox, targetBox, end: other.flow ? 'flow' : 'shape', note, shapes: [...this.boxes, ...this.noteBoxes] };
+    const docks = note ? [] : lines.crossed.flatMap(({ start, end }) => [start, end]).filter((point) => new BoxBorder(targetBox).distanceTo(point) < 1);
+    const ends: LinkEnds = { artifactBox, targetBox, end: other.flow ? 'flow' : 'shape', note, shapes: [...this.boxes, ...this.noteBoxes], docks };
     const joins = note ? lines.joined.filter(({ start, end }) => start.y === end.y).map(({ start }) => start.y) : [];
     const lane = note ? laneBands?.find((band) => [artifactBox, targetBox].every((box) => box.y >= band.top && box.bottom <= band.bottom)) : undefined;
     const borders = laneBands?.flatMap((band) => [band.top, band.bottom]) ?? [];
