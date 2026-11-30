@@ -1,6 +1,6 @@
 import { Point, Polyline } from '../../../model/index.js';
 import { ShapeSizes } from '../../plane/ShapeSizes.js';
-import type { GEdge } from '../scopes/GNode.js';
+import type { GEdge, GNode } from '../scopes/GNode.js';
 import type { FlowPaths } from './FlowPaths.js';
 import type { Route, RoutingArea } from './RoutingArea.js';
 import { RunHeights } from './RunHeights.js';
@@ -27,11 +27,20 @@ export class DownRoute {
     if (joinSide) {
       return { points: joinSide, runsBelow: undefined };
     }
+    const sideways = DownRoute.isActivity(source) && !source.host ? this.sideAt(source.box.right + ShapeSizes.GAPS.hGap / 2) : undefined;
+    if (sideways && !this.hits(sideways)) {
+      return { points: sideways, runsBelow: undefined };
+    }
     if (this.hits(drop)) {
       return this.aroundObstacle();
     }
     this.area.usedBottom.take(source.host ?? source, exitX, true);
     return { points: drop, runsBelow: undefined };
+  }
+
+  // An activity is read left to right: a sequence flow leaves it on the right, as flow-connection-side asks.
+  private static isActivity({ kind }: GNode): boolean {
+    return kind === 'task' || kind === 'subProcess';
   }
 
   private hits(points: readonly Point[]): boolean {
@@ -53,7 +62,7 @@ export class DownRoute {
 
   private besideJoin(): Point[] | undefined {
     const { hGap } = ShapeSizes.GAPS;
-    return [hGap / 4, hGap / 2].map((offset) => this.sideAt(this.source.box.right + offset)).find((path) => !this.hits(path));
+    return [hGap / 3, hGap / 2].map((offset) => this.sideAt(this.source.box.right + offset)).find((path) => !this.hits(path));
   }
 
   private aroundObstacle(): Route {

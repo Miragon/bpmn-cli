@@ -10,22 +10,30 @@ describe('DownRoute', () => {
     return { route: new DownRoute(area, new FlowPaths(area), scope.edge(from, to)).route(), area };
   }
 
-  it('drops from the bottom and takes the slot', () => {
-    const scope = new ScopeSketch().node('task', 'a', 0, 0).node('task', 'b', 200, 200).flow('a', 'b');
+  it('drops from the bottom of a gateway and takes the slot', () => {
+    const scope = new ScopeSketch().node('gateway', 'a', 0, 0).node('task', 'b', 200, 200).flow('a', 'b');
 
     const { route, area } = routed(scope, 'a', 'b');
 
-    expect(route.points.map(({ x, y }) => [x, y])).toEqual([[50, 80], [50, 240], [200, 240]]);
-    expect(area.usedBottom.taken(scope.at('a'), 50)).toBe(true);
+    expect(route.points.map(({ x, y }) => [x, y])).toEqual([[25, 50], [25, 240], [200, 240]]);
+    expect(area.usedBottom.taken(scope.at('a'), 25)).toBe(true);
   });
 
-  it('leaves a join fed from below through its right vertex', () => {
+  it('leaves a task on its right and drops in the column gap, so the flow reads left to right', () => {
+    const scope = new ScopeSketch().node('task', 'a', 0, 0).node('task', 'b', 200, 200).flow('a', 'b');
+
+    const { route } = routed(scope, 'a', 'b');
+
+    expect(route.points.map(({ x, y }) => [x, y])).toEqual([[100, 40], [130, 40], [130, 240], [200, 240]]);
+  });
+
+  it('leaves a join fed from below through its right vertex, at least 20 px straight out', () => {
     const scope = new ScopeSketch().node('gateway', 'join', 0, 100).node('task', 'x', -200, 300).node('task', 'y', -200, 500).node('task', 'b', 300, 400).flow('x', 'join').flow('y', 'join').flow('join', 'b');
 
     const { route } = routed(scope, 'join', 'b');
 
     expect(route.points[0]!.x).toBe(50);
-    expect(route.points[1]!.x).toBe(65);
+    expect(route.points[1]!.x).toBe(70);
   });
 
   it('goes around a shape under the exit through the column gap', () => {
