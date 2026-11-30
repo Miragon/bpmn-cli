@@ -123,17 +123,6 @@ export class ElementMove {
     new DeclarationOrder(scope).insertAfter(source, flow);
   }
 
-  private inheritLane(node: BpmnElement, boundaries: BpmnElement[], anchor: BpmnElement | undefined, scope: BpmnElement): void {
-    if (!anchor || !scope.is('bpmn:Process') || this.edit.document.scopes.lanesOf(node).length) {
-      return;
-    }
-    const lane = this.deepestLane(anchor);
-    if (!lane) {
-      return;
-    }
-    this.joinLane(lane, node, boundaries);
-  }
-
   private joinLane(lane: BpmnElement, node: BpmnElement, boundaries: BpmnElement[]): void {
     lane.add('flowNodeRef', node);
     for (const boundary of boundaries) {
@@ -243,7 +232,9 @@ export class ElementMove {
     this.leaveScope([node], oldScope, scope, changes);
     new NodePlacement(this.edit, { on: placement.on! }).place(node, changes);
     this.fixFlows([node], scope, changes);
-    this.inheritLane(node, [], host, scope);
+    if (scope.is('bpmn:Process')) {
+      new LaneMembership(this.edit).assign(node, this.deepestLane(host), changes);
+    }
     changes.change(ChangeEntries.of(node, `moved onto ${host.id}${oldHost ? ` (was ${oldHost.id})` : ''}`));
     this.edit.document.tree.invalidate();
   }
