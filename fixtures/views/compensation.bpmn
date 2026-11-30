@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_compensation" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_compensation" isExecutable="true">
+    <bpmn:startEvent id="Start">
+      <bpmn:outgoing>Flow_work</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Work" name="Work">
+      <bpmn:incoming>Flow_work</bpmn:incoming>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Compensate_work" attachedToRef="Work">
+      <bpmn:compensateEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Undo" name="Undo" isForCompensation="true" />
+    <bpmn:sequenceFlow id="Flow_work" sourceRef="Start" targetRef="Work" />
+    <bpmn:association id="Association_undo" associationDirection="One" sourceRef="Compensate_work" targetRef="Undo" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -10,6 +10,13 @@ describe('FlowGraph', () => {
     expect(flows.outgoing(gateway).map(({ id }) => id)).toEqual(['flow_yes', 'flow_no']);
   });
 
+  it('finds the compensation handler a compensation boundary event is associated with', async () => {
+    const { tree, flows } = await Fixtures.read('views/compensation.bpmn');
+
+    expect(flows.compensation(tree.require('Compensate_work')).map(({ id }) => id)).toEqual(['Association_undo']);
+    expect(flows.compensation(tree.require('Work'))).toEqual([]);
+  });
+
   it('tells a gateway that joins and forks from one that only forks', async () => {
     const mixed = await Fixtures.read('engine/structure/gateway-that-joins-and-forks.bpmn');
     const forking = await Fixtures.read('model/events.bpmn');

@@ -12,6 +12,12 @@ export class FlowGraph {
     return node.list('outgoing').filter((flow) => flow.is('bpmn:SequenceFlow'));
   }
 
+  compensation(event: BpmnElement): BpmnElement[] {
+    const associations = (event.parent?.list('artifacts') ?? []).filter((artifact) => artifact.is('bpmn:Association'));
+    const handlerOf = (association: BpmnElement): BpmnElement | undefined => association.peek<BpmnElement>('targetRef');
+    return associations.filter((association) => association.peek('sourceRef') === event && handlerOf(association)?.peek('isForCompensation') === true);
+  }
+
   joinsAndForks(node: BpmnElement): boolean {
     return node.is('bpmn:Gateway') && this.incoming(node).length > 1 && this.outgoing(node).length > 1;
   }

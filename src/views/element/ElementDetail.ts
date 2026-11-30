@@ -104,7 +104,8 @@ export class ElementDetail {
       const end = flow.peek<BpmnElement>(property);
       return end ? [ElementDetail.linkTo(end, flow)] : [];
     };
-    return { from: flows.incoming(element).flatMap((flow) => endOf(flow, 'sourceRef')), to: flows.outgoing(element).flatMap((flow) => endOf(flow, 'targetRef')) };
+    const outgoing = [...flows.outgoing(element), ...flows.compensation(element)];
+    return { from: flows.incoming(element).flatMap((flow) => endOf(flow, 'sourceRef')), to: outgoing.flatMap((flow) => endOf(flow, 'targetRef')) };
   }
 
   private flowEnd(flow: BpmnElement, property: 'sourceRef' | 'targetRef'): ElementLink[] {
