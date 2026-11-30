@@ -2,6 +2,7 @@ import { ScopeArtifactPlacer } from '../links/ScopeArtifactPlacer.js';
 import { ShapeSizes } from '../../plane/ShapeSizes.js';
 import type { GNode, ScopeLayout } from '../scopes/GNode.js';
 import { ScopeGrid } from '../scopes/ScopeGrid.js';
+import { LaneRowPacking } from './LaneRowPacking.js';
 import type { LaneBand } from './LaneTree.js';
 
 export class LaneRows {
@@ -33,10 +34,9 @@ export class LaneRows {
 
   private placeRows(lane: LaneBand, top: number): number {
     const { vGap } = ShapeSizes.GAPS;
-    const rows = [...new Set(lane.nodes.map((node) => node.row))].sort((first, second) => first - second);
+    const rows = new LaneRowPacking(this.leaves).rowsOf(lane);
     let rowY = top;
-    for (const row of rows) {
-      const inRow = lane.nodes.filter((node) => node.row === row);
+    for (const inRow of rows) {
       const rowHeight = Math.max(0, ...inRow.map((node) => node.height + ScopeGrid.boundaryExtra(node)));
       for (const node of inRow) {
         node.shift(0, Math.round(rowY + rowHeight / 2 - node.height / 2 - node.box.y));
