@@ -1,5 +1,6 @@
 import { type AnchorContext, type BpmnElement, BpmnError, type ContextWord, ElementLabels } from '../../model/index.js';
 import type { AddOperation } from '../../operations/index.js';
+import { FlowGathering } from '../flows/FlowGathering.js';
 import type { EditSession } from '../session/EditSession.js';
 import { NodePlacement } from './NodePlacement.js';
 
@@ -33,6 +34,8 @@ export class AddPlacement {
         return this.contextAt('Before', command.before);
       case 'flow':
         return this.afterSourceOfFlow();
+      case 'flows':
+        return this.besideSharedEnd();
       case 'on':
         return this.contextAt('On', command.on);
       default:
@@ -51,6 +54,10 @@ export class AddPlacement {
         return `before ${command.before}`;
       case 'flow':
         return `in flow ${command.flow}`;
+      case 'flows': {
+        const gathering = FlowGathering.of(this.edit, command.flows!);
+        return `${gathering.joins ? 'joining' : 'forking'} ${command.flows!.join(', ')} ${gathering.joins ? 'in front of' : 'behind'} ${gathering.end.id}`;
+      }
       case 'on':
         return `on ${command.on}`;
       default:
@@ -61,6 +68,11 @@ export class AddPlacement {
   private contextAt(word: ContextWord, id: string | undefined): AnchorContext {
     const element = id ? this.edit.document.tree.byId(id) : undefined;
     return element ? new ElementLabels(element).anchorContext(word) : { context: word };
+  }
+
+  private besideSharedEnd(): AnchorContext {
+    const gathering = FlowGathering.of(this.edit, this.command.flows!);
+    return new ElementLabels(gathering.end).anchorContext(gathering.joins ? 'Before' : 'After');
   }
 
   private afterSourceOfFlow(): AnchorContext | undefined {

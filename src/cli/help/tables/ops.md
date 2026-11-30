@@ -2,7 +2,7 @@
 
 `bpmn apply <file> <ops.json>`: `[{"op": "<name>", …}]`; `*` required. Keys are the flags in lowerCamelCase, `set` holds the `key=value`s. `as`, `flowAs`, `outAs`, `refAs`, `joinAs` name what an operation creates, `"as": "$check"`, for later ones.
 
-- `add`: kind* name id as flowAs outAs refAs after before flow in on to lane flowName flowId condition language default ifAbsent set process blackBox members
+- `add`: kind* name id as flowAs outAs refAs after before flow in on flows to lane flowName flowId condition language default ifAbsent set process blackBox members
 - `connect`: source* target* id as refAs ifAbsent set
 - `set`: id* set unset refAs
 - `remove`: ids* bridge withBranch ifExists

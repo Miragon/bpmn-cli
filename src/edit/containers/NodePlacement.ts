@@ -1,5 +1,6 @@
 import { type BpmnElement, BpmnError, ChangeEntries, type ChangeSet, ElementText, Kinds, FlowEnds } from '../../model/index.js';
 import { DeclarationOrder } from '../flows/DeclarationOrder.js';
+import { FlowGathering } from '../flows/FlowGathering.js';
 import { FlowOptions, type FlowOptionValues } from '../flows/FlowOptions.js';
 import { SequenceFlows } from '../flows/SequenceFlows.js';
 import type { EditSession } from '../session/EditSession.js';
@@ -8,13 +9,14 @@ export interface Placement {
   after?: string | undefined;
   before?: string | undefined;
   flow?: string | undefined;
+  flows?: readonly string[] | undefined;
   in?: string | undefined;
   on?: string | undefined;
 }
 
 export type PlacementOptions = Placement & FlowOptionValues & { to?: string | undefined };
 
-export type PlacementMode = 'after' | 'before' | 'between' | 'flow' | 'in' | 'on' | 'none';
+export type PlacementMode = 'after' | 'before' | 'between' | 'flow' | 'flows' | 'in' | 'on' | 'none';
 
 export class NodePlacement {
   constructor(
@@ -23,6 +25,9 @@ export class NodePlacement {
   ) {}
 
   static modeOf(placement: Placement): PlacementMode {
+    if (placement.flows) {
+      return 'flows';
+    }
     if (placement.after && placement.before) {
       return 'between';
     }
@@ -59,6 +64,8 @@ export class NodePlacement {
         return this.scopeAround(this.edit.require(placement.before!, 'bpmn:FlowNode'));
       case 'flow':
         return this.scopeAround(this.edit.require(placement.flow!, 'bpmn:SequenceFlow', 'sequence flow'));
+      case 'flows':
+        return this.scopeAround(FlowGathering.of(this.edit, placement.flows!).end);
       case 'on':
         return this.scopeAround(this.edit.require(placement.on!, 'bpmn:Activity', 'activity'));
       case 'in':
@@ -94,6 +101,10 @@ export class NodePlacement {
     }
     if (mode === 'in' || mode === 'none') {
       new DeclarationOrder(scope).insertAfter(undefined, node);
+      return undefined;
+    }
+    if (mode === 'flows') {
+      FlowGathering.of(this.edit, placement.flows!).gather(node, changes);
       return undefined;
     }
     if (mode === 'flow') {
@@ -140,7 +151,7 @@ export class NodePlacement {
     throw BpmnError.model('E_HAS_SUCCESSOR', `${anchor.id} already has ${out.length} outgoing flows; say which one to insert into`, {
       element: anchor.id,
       candidates: out.map((element) => element.id),
-      hint: `Use --flow <flowId> (one of ${out.map((element) => element.id).join(', ')}) or --after ${anchor.id} --before <targetId>.`,
+      hint: `Use --flow <flowId> (one of ${out.map((element) => element.id).join(', ')}) or --after ${anchor.id} --before <targetId>; a gateway forks them all with --flows ${out.map((element) => element.id).join(' ')}.`,
     });
   }
 
@@ -158,7 +169,7 @@ export class NodePlacement {
     throw BpmnError.model('E_HAS_PREDECESSOR', `${anchor.id} already has ${inc.length} incoming flows; say which one to insert into`, {
       element: anchor.id,
       candidates: inc.map((element) => element.id),
-      hint: `Use --flow <flowId> (one of ${inc.map((element) => element.id).join(', ')}) or --after <sourceId> --before ${anchor.id}.`,
+      hint: `Use --flow <flowId> (one of ${inc.map((element) => element.id).join(', ')}) or --after <sourceId> --before ${anchor.id}; a gateway joins them all with --flows ${inc.map((element) => element.id).join(' ')}.`,
     });
   }
 
@@ -184,7 +195,7 @@ export class NodePlacement {
         code: 'W_IMPLICIT_JOIN',
         message: `${target.id} now has ${flows.incoming(target).length} incoming flows (implicit join)`,
         element: target.id,
-        hint: 'Consider joining through a gateway.',
+        hint: `Join through a gateway: \`bpmn add <file> exclusiveGateway --flows ${flows.incoming(target).map((element) => element.id).join(' ')}\`.`,
       });
     }
   }

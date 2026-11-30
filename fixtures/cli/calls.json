@@ -26,6 +26,7 @@
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "userTask", "Extra", "--after", "check"], "shared": true},
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "userTask", "Extra", "--before", "ship"]},
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "userTask", "Extra", "--flow", "flow_okToShip"]},
+{"model": "edit/flows-gathering.bpmn", "args": ["add", "model.bpmn", "exclusiveGateway", "--flows", "f_leftIn", "f_rightIn"]},
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "task", "Loose", "--in", "Process_orderCheck"]},
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "boundaryEvent:timer", "Late", "--on", "check", "timer=P2D", "nonInterrupting=true"]},
 {"model": "edit/order-check.bpmn", "args": ["add", "model.bpmn", "task", "Extra", "--after", "ship", "--to", "reject"]},
