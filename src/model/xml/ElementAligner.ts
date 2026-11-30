@@ -2,7 +2,7 @@ import { XmlTextReader, type XDocument, type XElement } from './XmlTextReader.js
 
 type Pair = [XElement, XElement];
 
-interface IdlessGroup {
+interface UnpairedGroup {
   xs: XElement[];
   ys: XElement[];
 }
@@ -47,16 +47,22 @@ export class ElementAligner {
         pairs.push([child, counterpart]);
       }
     }
-    for (const group of this.idlessGroups(xs, ys).values()) {
+    const paired = new Set(pairs.flat());
+    const uniquelyIded = new Set([...xIds.values(), ...yIds.values()]);
+    const unpaired = (element: XElement): boolean => {
+      const hasDuplicateId = XmlTextReader.idOf(element) !== undefined && !uniquelyIded.has(element);
+      return !paired.has(element) && !hasDuplicateId;
+    };
+    for (const group of this.unpairedGroups(xs, ys, unpaired).values()) {
       pairs.push(...this.pairGroup(group));
     }
     return pairs;
   }
 
-  private idlessGroups(xs: XElement[], ys: XElement[]): Map<string, IdlessGroup> {
-    const groups = new Map<string, IdlessGroup>();
+  private unpairedGroups(xs: XElement[], ys: XElement[], unpaired: (element: XElement) => boolean): Map<string, UnpairedGroup> {
+    const groups = new Map<string, UnpairedGroup>();
     const add = (element: XElement, side: 'xs' | 'ys'): void => {
-      if (XmlTextReader.idOf(element) === undefined) {
+      if (unpaired(element)) {
         const key = `${element.uri} ${element.local}`;
         const group = groups.get(key) ?? { xs: [], ys: [] };
         groups.set(key, group);
@@ -68,7 +74,7 @@ export class ElementAligner {
     return groups;
   }
 
-  private pairGroup({ xs, ys }: IdlessGroup): Pair[] {
+  private pairGroup({ xs, ys }: UnpairedGroup): Pair[] {
     if (!xs.length || !ys.length) {
       return [];
     }
