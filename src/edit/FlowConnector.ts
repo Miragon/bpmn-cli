@@ -122,6 +122,9 @@ export class FlowConnector {
     }
     const out = flows.outgoing(source).length;
     const into = flows.incoming(target).length;
+    for (const gateway of [source, target].filter((node) => flows.joinsAndForks(node))) {
+      changes.warn({ code: 'W_GATEWAY_JOIN_FORK', message: `${gateway.id} now joins and forks (mixed gateway)`, element: gateway.id, hint: 'Join in a gateway of its own; `bpmn validate` names the flows to move.' });
+    }
     if (!source.is('bpmn:Gateway') && out > 1) {
       changes.warn({
         code: 'W_IMPLICIT_SPLIT',
