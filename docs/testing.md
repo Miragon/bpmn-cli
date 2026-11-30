@@ -86,6 +86,10 @@ costs minutes per run for what the cases per public method ask anyway; and class
 Every fixture is synthetic. To keep a defect found on a private model, rebuild a minimal model that shows
 it; the minimiser's repro tells you which operations matter.
 
+A fixture is drawn fully or not at all. One that only tests rules or structure stays without a diagram, which keeps it
+short to read; the CLI has to handle such files anyway. A fixture is partly drawn only on purpose, when the missing
+shapes are what its test is about.
+
 ## Fuzz
 
 ```sh
