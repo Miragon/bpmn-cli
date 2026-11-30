@@ -36,6 +36,16 @@ describe('DiagramCompaction', () => {
     expect(diagram.drawnShape('Sub').shape.bounds.width).toBeLessThan(before.diagram.drawnShape('Sub').shape.bounds.width);
   });
 
+  it('does not shrink a sub-process further when compacted again', async () => {
+    const { diagram } = await compact('sub-process-entered');
+    const once = { ...diagram.drawnShape('ship').shape.bounds };
+    const notes: string[] = [];
+
+    new DiagramCompaction(diagram, { op: 'compact' }, diagram.snapshot(), notes).run();
+
+    expect(diagram.drawnShape('ship').shape.bounds).toEqual(once);
+  });
+
   it('takes the process of a plane without pool as the whole plane', async () => {
     const { notes } = await compact('branching-spaced', ['P']);
 

@@ -3,6 +3,7 @@ import type { Box } from '../../../model/index.js';
 import type { Drawing } from '../../incremental/Drawing.js';
 import type { SpaceResult } from '../../incremental/space/SpaceTool.js';
 import { BoxAxis, type Axis } from '../../plane/BoxAxis.js';
+import type { PlaneEdge } from '../../plane/PlaneEdge.js';
 import type { PlaneShape } from '../../plane/PlaneShape.js';
 import { Frames } from '../../plane/Frames.js';
 import type { Plane } from '../../plane/Plane.js';
@@ -132,7 +133,16 @@ export class Compactor {
       gap: this.gaps[axis],
       skip: this.chainIds(frame),
     });
-    this.close(axis, strips, box, new Set(outside.map((shape) => shape.id)));
+    // A flow from outside holds its place, so the rows above it cannot close; only the room below it can.
+    const pinned = axis === 'y' ? this.lowestEntry(frame) : Number.NEGATIVE_INFINITY;
+    this.close(axis, strips.filter((strip) => strip.from >= pinned), box, new Set(outside.map((shape) => shape.id)));
+  }
+
+  private lowestEntry(frame: PlaneShape): number {
+    const connectsFrame = (edge: PlaneEdge): boolean => (edge.sourceId === frame.id) !== (edge.targetId === frame.id);
+    const flows = [...this.plane.edges.values()].filter((edge) => edge.kind === 'sequenceFlow' && connectsFrame(edge));
+    const heights = flows.flatMap((flow) => (flow.sourceId === frame.id ? flow.points[0] : flow.points.at(-1))?.y ?? []);
+    return Math.max(Number.NEGATIVE_INFINITY, ...heights);
   }
 
   private closePoolColumns(pools: readonly PlaneShape[]): void {

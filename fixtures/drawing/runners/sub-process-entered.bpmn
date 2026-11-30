@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_host" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_host" isExecutable="true">
+    <bpmn:startEvent id="start"><bpmn:outgoing>flow_startToShip</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:sequenceFlow id="flow_startToShip" sourceRef="start" targetRef="ship" />
+    <bpmn:subProcess id="ship"><bpmn:incoming>flow_startToShip</bpmn:incoming><bpmn:outgoing>flow_shipToEnd</bpmn:outgoing></bpmn:subProcess>
+    <bpmn:sequenceFlow id="flow_shipToEnd" sourceRef="ship" targetRef="end" />
+    <bpmn:endEvent id="end"><bpmn:incoming>flow_shipToEnd</bpmn:incoming></bpmn:endEvent>
+    <bpmn:boundaryEvent id="boundary_shipTimeout" attachedToRef="ship">
+      <bpmn:timerEventDefinition><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT1H</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:subProcess id="cancelOrder" triggeredByEvent="true">
+      <bpmn:startEvent id="cancelRequested"><bpmn:messageEventDefinition /></bpmn:startEvent>
+    </bpmn:subProcess>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_host">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_host" bpmnElement="Process_host">
+      <bpmndi:BPMNShape id="BPMNShape_start" bpmnElement="start">
+        <dc:Bounds x="80" y="141" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_ship" bpmnElement="ship" isExpanded="true">
+        <dc:Bounds x="176" y="99" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_boundary_shipTimeout" bpmnElement="boundary_shipTimeout">
+        <dc:Bounds x="333" y="201" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_end" bpmnElement="end">
+        <dc:Bounds x="436" y="141" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_cancelOrder" bpmnElement="cancelOrder" isExpanded="true">
+        <dc:Bounds x="80" y="298" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_cancelRequested" bpmnElement="cancelRequested">
+        <dc:Bounds x="162" y="343" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_flow_startToShip" bpmnElement="flow_startToShip">
+        <di:waypoint x="116" y="159" />
+        <di:waypoint x="176" y="159" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_flow_shipToEnd" bpmnElement="flow_shipToEnd">
+        <di:waypoint x="376" y="159" />
+        <di:waypoint x="436" y="159" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
