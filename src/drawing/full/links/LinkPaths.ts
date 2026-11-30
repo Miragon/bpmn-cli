@@ -136,9 +136,11 @@ export class LinkPaths {
     const { artifactBox, targetBox, end } = this.ends;
     const { from, to, enterX, side, exitY } = this;
     if (end === 'shape') {
-      const enterY = from.y > to.y ? targetBox.bottom : targetBox.y;
-      LinkPaths.add(paths, new Point(side, from.y), new Point(enterX, from.y), new Point(enterX, enterY));
-      LinkPaths.add(paths, new Point(from.x, exitY), new Point(from.x, to.y), new Point(from.x < to.x ? targetBox.x : targetBox.right, to.y));
+      const borderY = from.y > to.y ? targetBox.bottom : targetBox.y;
+      LinkPaths.add(paths, new Point(side, from.y), new Point(enterX, from.y), new Point(enterX, borderY));
+      const sideX = from.x < to.x ? targetBox.x : targetBox.right;
+      const sideY = this.freeSideY(sideX, from.y);
+      LinkPaths.add(paths, new Point(from.x, exitY), new Point(from.x, sideY), new Point(sideX, sideY));
     } else if (to.x >= artifactBox.x && to.x <= artifactBox.right) {
       LinkPaths.add(paths, new Point(to.x, exitY), new Point(to.x, to.y));
     }
@@ -170,8 +172,16 @@ export class LinkPaths {
     if (end === 'shape') {
       enterX = direction < 0 ? targetBox.x : targetBox.right;
     }
-    const turnX = LinkPaths.turnX(enterX, direction * turn, runY, to.y, shapes, targetBox);
-    return [...this.exitTo(runY), new Point(turnX, runY), new Point(turnX, to.y), new Point(enterX, to.y)];
+    const enterY = end === 'shape' ? this.freeSideY(enterX, runY) : to.y;
+    const turnX = LinkPaths.turnX(enterX, direction * turn, runY, enterY, shapes, targetBox);
+    return [...this.exitTo(runY), new Point(turnX, runY), new Point(turnX, enterY), new Point(enterX, enterY)];
+  }
+
+  private freeSideY(sideX: number, runY: number): number {
+    const { targetBox, docks = [] } = this.ends;
+    const { y } = this.to;
+    const taken = docks.some((dock) => Math.abs(dock.x - sideX) < 1 && Math.abs(dock.y - y) < 1);
+    return taken ? Math.round(y + Math.sign(runY - y || 1) * targetBox.height / 4) : y;
   }
 
   private beside(runY: number, turn = LinkPaths.TURN): Point[][] {

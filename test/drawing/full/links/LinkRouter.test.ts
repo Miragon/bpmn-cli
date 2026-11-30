@@ -44,6 +44,20 @@ describe('LinkRouter', () => {
     expect(new Polyline(data.links[0]!.points).hits(note.box)).toBe(false);
   });
 
+  it('enters a shape beside the point where a flow docks on that side', () => {
+    const sketch = new ScopeSketch().node('task', 'before', 0, 200).node('task', 'a', 300, 200).flow('before', 'a');
+    const layout = sketch.layout();
+    sketch.edge('before', 'a').points = [new Point(100, 240), new Point(300, 240)];
+    const data = ScopeSketch.artifact('bpmn:DataObjectReference', 'data', 'dataObject', { width: 36, height: 50 });
+    data.box = new Box(182, 0, 36, 50);
+    data.links.push({ el: data.el, id: 'line', from: data, to: sketch.at('a'), points: [] });
+    layout.artifacts.push(data);
+
+    new LinkRouter(layout, true).route();
+
+    expect(data.links[0]!.points.at(-1)).not.toEqual(new Point(300, 240));
+  });
+
   it('turns a line reversed when the artifact is the target', () => {
     const { sketch, layout, data } = withData();
     data.links[0]!.from = sketch.at('a');

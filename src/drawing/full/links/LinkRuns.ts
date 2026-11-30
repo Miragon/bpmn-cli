@@ -1,4 +1,4 @@
-import type { Box } from '../../../model/index.js';
+import type { Box, Point } from '../../../model/index.js';
 import type { LaneBandInfo } from '../scopes/GNode.js';
 import { LinkPath } from './LinkPath.js';
 
@@ -10,6 +10,7 @@ export interface LinkEnds {
   end: LinkEndKind;
   note: boolean;
   shapes: readonly Box[];
+  docks?: readonly Point[];
 }
 
 export interface Runs {
