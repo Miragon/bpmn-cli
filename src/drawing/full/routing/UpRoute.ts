@@ -12,6 +12,8 @@ export class UpRoute {
   private static readonly CROSSING_OF_EVENT = 3;
   private static readonly RANK_STEP = 0.5;
   private static readonly LATE_RANK = 100;
+  private static readonly WRONG_SIDE = 5;
+  private static readonly ON_ROUTED = 10;
 
   private readonly source: GNode;
   private readonly target: GNode;
@@ -85,7 +87,7 @@ export class UpRoute {
     }
     const line = new Polyline(way.points);
     const hits = line.hitCount(area.boxes, [source.box, target.box]);
-    score += hits * UpRoute.HIT;
+    score += hits * UpRoute.HIT + this.styleCost(way.points);
     if (this.isBeaten(score)) {
       return;
     }
@@ -101,6 +103,22 @@ export class UpRoute {
     if (!this.isBeaten(score)) {
       this.best = { ...way, score, faults: hits + crossings };
     }
+  }
+
+  private styleCost(points: readonly Point[]): number {
+    const { source, target, area } = this;
+    const leavesOffRight = UpRoute.docksSideways(source, source.in) && !source.host && source.out.length === 1 && points[0]!.x !== source.box.right;
+    const entersOffLeft = UpRoute.docksSideways(target, target.out) && target.in.length === 1 && points.at(-1)!.x !== target.box.x;
+    const sharesLine = UpRoute.isActivity(target) && target.in.length === 1 && area.onRouted(points);
+    return (Number(leavesOffRight) + Number(entersOffLeft)) * UpRoute.WRONG_SIDE + (sharesLine ? UpRoute.ON_ROUTED : 0);
+  }
+
+  private static docksSideways(node: GNode, opposite: readonly GEdge[]): boolean {
+    return UpRoute.isActivity(node) && !opposite.some((edge) => edge.back);
+  }
+
+  private static isActivity({ kind }: GNode): boolean {
+    return kind === 'task' || kind === 'subProcess';
   }
 
   private crossingLimit(score: number, perCrossing: number, way: Way): number {

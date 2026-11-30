@@ -29,6 +29,21 @@ describe('LinkRouter', () => {
     expect(data.links[0]!.points[0]!.y).toBeLessThan(100);
   });
 
+  it('jogs a data line around a note in its way', () => {
+    const sketch = new ScopeSketch().node('task', 'a', 0, 300);
+    const layout = sketch.layout();
+    const data = ScopeSketch.artifact('bpmn:DataObjectReference', 'data', 'dataObject', { width: 36, height: 50 });
+    data.box = new Box(32, 0, 36, 50);
+    data.links.push({ el: data.el, id: 'line', from: data, to: sketch.at('a'), points: [] });
+    const note = ScopeSketch.artifact('bpmn:TextAnnotation', 'note', 'annotation', { width: 400, height: 30 });
+    note.box = new Box(-150, 150, 400, 30);
+    layout.artifacts.push(data, note);
+
+    new LinkRouter(layout, true).route();
+
+    expect(new Polyline(data.links[0]!.points).hits(note.box)).toBe(false);
+  });
+
   it('turns a line reversed when the artifact is the target', () => {
     const { sketch, layout, data } = withData();
     data.links[0]!.from = sketch.at('a');
