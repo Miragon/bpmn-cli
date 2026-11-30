@@ -40,6 +40,9 @@ bpmn set order.bpmn userTask_checkInvoice name="Check the invoice" camunda:assig
 bpmn connect order.bpmn gateway_invoiceOk serviceTask_bookInvoice name=yes condition="= ok"
 ```
 
+`add` takes the name as a positional word, so `A=B` there is read as the key `A`: write a name that
+contains `=` as `name="A=B"`.
+
 A key the element does not take is refused (`E_UNKNOWN_KEY`) with the keys it does take; an unknown
 flag answers `E_USAGE`. Every write takes:
 

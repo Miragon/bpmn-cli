@@ -81,7 +81,7 @@ describe('PropertyCatalog', () => {
       expect.objectContaining({
         code: 'E_UNKNOWN_KEY',
         message: 'Unknown key "timer" for userTask task_review',
-        details: expect.objectContaining({ element: 'task_review', candidates: task.settableKeys(), hint: `Settable keys for this element: ${task.settableKeys().join(', ')}.` }),
+        details: expect.objectContaining({ element: 'task_review', candidates: task.settableKeys(), hint: `Settable keys for this element: ${task.settableKeys().join(', ')}. A name that contains = is passed as name="A=B".` }),
       }),
     );
   });
