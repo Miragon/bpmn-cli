@@ -119,6 +119,11 @@ describe('bpmn with its edit commands', () => {
     expect(await cli.run(['add', file, 'userTask', '--after', 'check', 'id=mine'])).toMatchObject({ exit: 2, stderr: expect.stringContaining('E_UNKNOWN_KEY') });
   });
 
+  it('points a name that contains = to the name key', async () => {
+    expect(await cli.run(['add', file, 'userTask', 'A=B', '--after', 'check'])).toMatchObject({ exit: 2, stderr: expect.stringMatching(/E_UNKNOWN_KEY[\s\S]*name="A=B"/) });
+    expect((await cli.run(['add', file, 'userTask', 'name=A=B', '--after', 'check'])).exit).toBe(0);
+  });
+
   it('answers E_UNKNOWN_KEY to a key that is a member of Object.prototype', async () => {
     for (const words of [['set', file, 'check', 'constructor=y'], ['set', file, 'check', 'valueOf=z'], ['set', file, 'check', '--unset', 'hasOwnProperty']]) {
       expect(await cli.run(words), words.slice(3).join(' ')).toMatchObject({ exit: 2, stderr: expect.stringContaining('E_UNKNOWN_KEY') });

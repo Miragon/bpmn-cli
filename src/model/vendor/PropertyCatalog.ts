@@ -143,7 +143,7 @@ export class PropertyCatalog {
     return BpmnError.model('E_UNKNOWN_KEY', `Unknown key "${key}" for ${Kinds.label(element)} ${element.id}${reason ? ` (${reason})` : ''}`, {
       element: element.id,
       candidates: keys,
-      hint: `Settable keys for this element: ${keys.join(', ')}.`,
+      hint: `Settable keys for this element: ${keys.join(', ')}.${reason ? '' : ' A name that contains = is passed as name="A=B".'}`,
     });
   }
 
