@@ -89,6 +89,17 @@ describe('IdRename', () => {
       expect(vendorValues(document.tree.require('call_zeebeOther'), 'processId')).toEqual(['Process_elsewhere']);
     });
 
+    it('leaves a call activity that names the id of a renamed element that is not a process', async () => {
+      const { document, ids } = await open();
+      document.tree.require('call_other').set('calledElement', 'task_taken');
+      document.tree.require('call_zeebeOther').get<BpmnElement>('extensionElements').list<BpmnElement>('values')[0]!.set('processId', 'task_taken');
+
+      ids.rename(document.tree.require('task_taken'), 'task_gone');
+
+      expect(document.tree.require('call_other').get('calledElement')).toBe('task_taken');
+      expect(vendorValues(document.tree.require('call_zeebeOther'), 'processId')).toEqual(['task_taken']);
+    });
+
     it('follows a renamed error into the Camunda error definitions that name it', async () => {
       const { document, ids } = await open();
 
