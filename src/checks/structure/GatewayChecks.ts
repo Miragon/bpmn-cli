@@ -28,10 +28,11 @@ export class GatewayChecks {
     }
     const incoming = this.document.flows.incoming(node);
     const joinKind = node.is('bpmn:EventBasedGateway') ? 'exclusiveGateway' : Kinds.label(node);
-    const [first, ...others] = incoming.map((element) => ElementText.shownId(element));
+    const ids = incoming.map((element) => ElementText.shownId(element));
     this.findings.warning('W_GATEWAY_JOIN_FORK', `${this.findings.describe(node)} joins ${incoming.length} flows and forks into ${outgoing.length} (mixed gateway)`, ElementText.shownId(node), {
-      related: [first!, ...others],
-      hint: `Join in a gateway of its own: \`bpmn add <file> ${joinKind} --flow ${first}\`, then \`bpmn set <file> <flowId> target=<gatewayId>\` for ${others.join(', ')}.`,
+      related: ids,
+      hint: `Join in a gateway of its own: \`bpmn add <file> ${joinKind} --flows ${ids.join(' ')}\`.`,
+      fix: { op: 'add', kind: joinKind, flows: ids },
     });
   }
 

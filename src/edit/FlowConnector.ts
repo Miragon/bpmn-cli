@@ -1,4 +1,4 @@
-import { type BpmnElement, BpmnError, ChangeEntries, ChangeSet, PropertyCatalog } from '../model/index.js';
+import { type BpmnElement, BpmnError, ChangeEntries, ChangeSet, Kinds, PropertyCatalog } from '../model/index.js';
 import type { ConnectOperation } from '../operations/index.js';
 import { EventGatewayRule } from './events/EventGatewayRule.js';
 import { RootElements } from './events/RootElements.js';
@@ -123,20 +123,24 @@ export class FlowConnector {
     const out = flows.outgoing(source).length;
     const into = flows.incoming(target).length;
     for (const gateway of [source, target].filter((node) => flows.joinsAndForks(node))) {
-      changes.warn({ code: 'W_GATEWAY_JOIN_FORK', message: `${gateway.id} now joins and forks (mixed gateway)`, element: gateway.id, hint: 'Join in a gateway of its own; `bpmn validate` names the flows to move.' });
+      changes.warn({ code: 'W_GATEWAY_JOIN_FORK', message: `${gateway.id} now joins and forks (mixed gateway)`, element: gateway.id, hint: `Join in a gateway of its own: \`bpmn add <file> ${gateway.is('bpmn:EventBasedGateway') ? 'exclusiveGateway' : Kinds.label(gateway)} --flows ${FlowConnector.idsOf(flows.incoming(gateway))}\`.` });
     }
     if (!source.is('bpmn:Gateway') && out > 1) {
       changes.warn({
         code: 'W_IMPLICIT_SPLIT',
         message: `${source.id} now has ${out} outgoing flows (implicit parallel split)`,
         element: source.id,
-        hint: 'Model the split explicitly: `bpmn add <file> exclusiveGateway "<Question?>" --flow <flowId>` (or a `split` op in `bpmn apply`) and re-point the other flow with `bpmn set <file> <flowId> source=<gatewayId>`.',
+        hint: `Model the split explicitly: \`bpmn add <file> exclusiveGateway "<Question?>" --flows ${FlowConnector.idsOf(flows.outgoing(source))}\` (parallelGateway when all run).`,
       });
     }
     if (!target.is('bpmn:Gateway') && into > 1) {
-      changes.warn({ code: 'W_IMPLICIT_JOIN', message: `${target.id} now has ${into} incoming flows (implicit join)`, element: target.id, hint: 'Consider joining through a gateway.' });
+      changes.warn({ code: 'W_IMPLICIT_JOIN', message: `${target.id} now has ${into} incoming flows (implicit join)`, element: target.id, hint: `Join through a gateway: \`bpmn add <file> exclusiveGateway --flows ${FlowConnector.idsOf(flows.incoming(target))}\`.` });
     }
     return flow;
+  }
+
+  private static idsOf(flows: readonly BpmnElement[]): string {
+    return flows.map((flow) => flow.id).join(' ');
   }
 
   private writeOtherKeys(made: BpmnElement, keys: Readonly<Record<string, string>>, changes: ChangeSet): void {

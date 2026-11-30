@@ -16,7 +16,7 @@ describe('CommandSyntax', () => {
     expect(flags).toContain('--black-box');
     expect(flags).not.toContain('--as');
     expect(flags).not.toContain('--set');
-    expect(syntaxOf('add').flags()).toHaveLength(17);
+    expect(syntaxOf('add').flags()).toHaveLength(18);
     expect(syntaxOf('ext remove').flags()).toEqual([]);
   });
 

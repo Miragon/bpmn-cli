@@ -1,4 +1,5 @@
 import { type BpmnDocument, type BpmnElement, type Finding, FlowEnds } from '../../model/index.js';
+import { FlowGathering } from '../flows/FlowGathering.js';
 import { NodePlacement, type Placement } from './NodePlacement.js';
 
 interface CrossLane {
@@ -70,6 +71,9 @@ export class LaneInheritance {
   }
 
   private static anchorOf(document: BpmnDocument, placement: Placement): BpmnElement | undefined {
+    if (placement.flows) {
+      return FlowGathering.sharedEnd(document, placement.flows);
+    }
     if (placement.on) {
       return document.tree.byId(placement.on);
     }

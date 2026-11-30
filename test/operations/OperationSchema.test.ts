@@ -11,7 +11,7 @@ interface Entry {
 }
 
 const FLAGS: [string, string[], number][] = [
-  ['add', ['kind', 'name', 'set'], 17],
+  ['add', ['kind', 'name', 'set'], 18],
   ['move', ['ids'], 6],
   ['remove', ['ids'], 3],
   ['connect', ['source', 'target', 'set'], 2],

@@ -61,6 +61,7 @@ unconnected.
 | `--before <Y>` | the mirror image |
 | `--after <X> --before <Y>` | into the flow X -> Y |
 | `--flow <F>` | into flow F |
+| `--flows <F...>` | `add` with a gateway only: two or more flows into one node (the gateway joins them in front of it) or out of one node (it forks them behind it) |
 | `--in <S>` | into a process, sub-process or pool, unconnected (lanes, data and annotations take only this) |
 | `--on <A>` | a boundary event on activity A |
 | `--lane <L>` | into lane L; on `move`, an empty value takes it out |

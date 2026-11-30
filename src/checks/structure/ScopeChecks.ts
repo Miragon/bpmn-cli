@@ -64,11 +64,31 @@ export class ScopeChecks {
       return;
     }
     if (outgoing.length >= 2) {
-      this.findings.warning('W_IMPLICIT_SPLIT', `${this.findings.describe(node)} has ${outgoing.length} outgoing flows (implicit split)`, ElementText.shownId(node), { related: outgoing.map((element) => ElementText.shownId(element)), hint: `Split through a gateway instead: \`bpmn add <file> parallelGateway --flow ${ElementText.shownId(outgoing[0])}\` (or exclusiveGateway "<Question?>" for alternatives), then \`bpmn set <file> ${ElementText.shownId(outgoing[1])} source=<gatewayId>\` for each other outgoing flow (new branches: a {"op":"split"} op in \`bpmn apply <file> ops.json\`).` });
+      this.warnImplicitSplit(node, outgoing);
     }
     if (incoming.length >= 2) {
-      this.findings.warning('W_IMPLICIT_JOIN', `${this.findings.describe(node)} has ${incoming.length} incoming flows (implicit join)`, ElementText.shownId(node), { related: incoming.map((element) => ElementText.shownId(element)), hint: `Join through a gateway instead: \`bpmn add <file> exclusiveGateway --flow ${ElementText.shownId(incoming[0])}\` (parallelGateway to synchronise), then \`bpmn set <file> ${ElementText.shownId(incoming[1])} target=<gatewayId>\` for each other incoming flow.` });
+      const ids = incoming.map((element) => ElementText.shownId(element));
+      this.findings.warning('W_IMPLICIT_JOIN', `${this.findings.describe(node)} has ${incoming.length} incoming flows (implicit join)`, ElementText.shownId(node), {
+        related: ids,
+        hint: `Join through a gateway: \`bpmn add <file> exclusiveGateway --flows ${ids.join(' ')}\` (parallelGateway to synchronise).`,
+        fix: { op: 'add', kind: 'exclusiveGateway', flows: ids },
+      });
     }
+  }
+
+  private warnImplicitSplit(node: BpmnElement, outgoing: BpmnElement[]): void {
+    const ids = outgoing.map((element) => ElementText.shownId(element));
+    const conditional = outgoing.some((flow) => flow.peek<BpmnElement | undefined>('conditionExpression')) || !!node.peek<BpmnElement | undefined>('default');
+    const message = `${this.findings.describe(node)} has ${outgoing.length} outgoing flows (implicit split)`;
+    if (conditional) {
+      this.findings.warning('W_IMPLICIT_SPLIT', message, ElementText.shownId(node), { related: ids, hint: `Branch through a gateway: \`bpmn add <file> exclusiveGateway "<Question?>" --flows ${ids.join(' ')}\` (inclusiveGateway when several may run); the conditions move with the flows.` });
+      return;
+    }
+    this.findings.warning('W_IMPLICIT_SPLIT', message, ElementText.shownId(node), {
+      related: ids,
+      hint: `Fork through a gateway: \`bpmn add <file> parallelGateway --flows ${ids.join(' ')}\` (exclusiveGateway "<Question?>" for alternatives).`,
+      fix: { op: 'add', kind: 'parallelGateway', flows: ids },
+    });
   }
 
   checkDuplicateNames(): void {
