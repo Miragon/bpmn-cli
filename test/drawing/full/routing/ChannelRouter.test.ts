@@ -36,12 +36,21 @@ describe('ChannelRouter', () => {
     expect(scope.points('split', 'b')).toEqual([[25, 50], [25, 190], [200, 190]]);
   });
 
-  it('rises into the bottom of a target above', () => {
+  it('rises into the bottom of a gateway above', () => {
+    const scope = new ScopeSketch().node('task', 'low', 0, 200).node('gateway', 'high', 200, 0).flow('low', 'high');
+    const { center, bottom } = scope.at('high').box;
+
+    new ChannelRouter(scope.layout()).route();
+
+    expect(scope.points('low', 'high').at(-1)).toEqual([center.x, bottom]);
+  });
+
+  it('enters a task above on its left side', () => {
     const scope = new ScopeSketch().node('task', 'low', 0, 200).node('task', 'high', 200, 0).flow('low', 'high');
 
     new ChannelRouter(scope.layout()).route();
 
-    expect(scope.points('low', 'high').at(-1)).toEqual([250, 80]);
+    expect(scope.points('low', 'high').at(-1)).toEqual([200, 40]);
   });
 
   it('runs a loop below the shapes it spans and keeps it orthogonal', () => {

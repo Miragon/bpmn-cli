@@ -1,4 +1,4 @@
-import { Point, Polyline, type Box, type Segment } from '../../../model/index.js';
+import { Box, Point, Polyline, type Segment } from '../../../model/index.js';
 import { Semantics } from '../../plane/Semantics.js';
 import { RoutingArea } from '../routing/RoutingArea.js';
 import type { GArtifact, GNode, LaneBandInfo, LinkEnd, ScopeLayout } from '../scopes/GNode.js';
@@ -33,6 +33,7 @@ export class LinkRouter {
   private static readonly NOTE_ON_BORDER = 100;
   private static readonly DATA_ON_BORDER = 8;
   private static readonly SLANT = 0.1;
+  private static readonly NOTE_DETOUR = 10;
 
   private readonly noteBoxes: Box[];
   private readonly boxes: Box[];
@@ -123,7 +124,7 @@ export class LinkRouter {
     const lane = note ? laneBands?.find((band) => [artifactBox, targetBox].every((box) => box.y >= band.top && box.bottom <= band.bottom)) : undefined;
     const borders = laneBands?.flatMap((band) => [band.top, band.bottom]) ?? [];
     const { paths: ways, spare } = new LinkPaths(ends, this.nodeAt(other), laneBands).candidates(joins);
-    const paths = note ? ways.map((way) => new Polyline(way).simplified()) : ways;
+    const paths = note ? ways.map((way) => new Polyline(way).simplified()) : [...ways, ...ways.flatMap((way) => this.aroundNotes(way))];
     let best: Point[] = [];
     let bestScore = Number.POSITIVE_INFINITY;
     paths.forEach((points, index) => {
@@ -134,6 +135,30 @@ export class LinkRouter {
       }
     });
     return best;
+  }
+
+  private aroundNotes(points: readonly Point[]): Point[][] {
+    const gap = LinkRouter.NOTE_DETOUR;
+    return points.slice(1).flatMap((end, index) => {
+      const start = points[index]!;
+      return this.noteBoxes.flatMap((note) => {
+        const area = new Box(note.x - gap, note.y - gap, note.width + 2 * gap, note.height + 2 * gap);
+        const jogs = LinkRouter.jogsAround(start, end, area);
+        return jogs.map((jog) => [...points.slice(0, index + 1), ...jog, ...points.slice(index + 1)]);
+      });
+    });
+  }
+
+  private static jogsAround(start: Point, end: Point, area: Box): Point[][] {
+    if (start.x === end.x && start.x > area.x && start.x < area.right && Math.min(start.y, end.y) < area.y && Math.max(start.y, end.y) > area.bottom) {
+      const [near, far] = start.y < end.y ? [area.y, area.bottom] : [area.bottom, area.y];
+      return [area.x, area.right].map((x) => [new Point(start.x, near), new Point(x, near), new Point(x, far), new Point(start.x, far)]);
+    }
+    if (start.y === end.y && start.y > area.y && start.y < area.bottom && Math.min(start.x, end.x) < area.x && Math.max(start.x, end.x) > area.right) {
+      const [near, far] = start.x < end.x ? [area.x, area.right] : [area.right, area.x];
+      return [area.y, area.bottom].map((y) => [new Point(near, start.y), new Point(near, y), new Point(far, y), new Point(far, start.y)]);
+    }
+    return [];
   }
 
   private scoreOf(points: Point[], index: number, { ends, lines, borders, lane, spare }: LinkJob): number {
