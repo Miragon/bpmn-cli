@@ -58,4 +58,5 @@ export { DrawnShape, type ShapeDrawing } from './drawn/DrawnShape.js';
 export { ElementHomes } from './drawn/ElementHomes.js';
 export { ModdleParser } from './xml/ModdleParser.js';
 export { type BpmnModdle } from './xml/OverwriteWatch.js';
+export { XmlCharacters } from './xml/XmlCharacters.js';
 export { XmlTextReader, type XElement } from './xml/XmlTextReader.js';

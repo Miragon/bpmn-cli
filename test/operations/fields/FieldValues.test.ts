@@ -10,6 +10,15 @@ describe('FieldValues', () => {
     expect(FieldValues.alias.safeParse(alias).success).toBe(false);
   });
 
+  it.each(['a \x01 c', 'a\x00', 'a\uFFFEb'])('refuses %j, which XML 1.0 forbids, in a text and in a key value', (value) => {
+    expect(FieldValues.text.safeParse(value).success).toBe(false);
+    expect(FieldValues.keys.safeParse({ doc: value }).success).toBe(false);
+  });
+
+  it('takes tab, line feed and carriage return in a text', () => {
+    expect(FieldValues.text.safeParse('a\tb\nc\rd').success).toBe(true);
+  });
+
   it('turns the numbers and booleans of key values into text', () => {
     expect(FieldValues.keys.parse({ retries: 3, nonInterrupting: true, doc: '' })).toEqual({ retries: '3', nonInterrupting: 'true', doc: '' });
   });

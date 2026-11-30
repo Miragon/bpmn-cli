@@ -6,10 +6,16 @@ import type { ChangeSet } from './ChangeSet.js';
 import { MirrorLists } from './MirrorLists.js';
 
 export class DocumentWriter {
+  private static readonly CDATA_OR_TAG = /<!\[CDATA\[[\s\S]*?\]\]>|<[^>]*>/g;
+
+  private static escaped(part: string): string {
+    return part.startsWith('<![CDATA[') ? part : part.replaceAll('\t', '&#9;').replaceAll('\r', '&#13;');
+  }
+
   async plain(document: BpmnDocument): Promise<string> {
     const { moddle, definitions } = document.tree;
     const { xml } = await moddle.toXML(definitions.raw, { format: true });
-    return xml;
+    return xml.replace(DocumentWriter.CDATA_OR_TAG, DocumentWriter.escaped);
   }
 
   async asRead(document: BpmnDocument): Promise<string | undefined> {

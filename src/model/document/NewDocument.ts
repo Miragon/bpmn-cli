@@ -9,6 +9,7 @@ import { CamundaDescriptor } from '../vendor/CamundaDescriptor.js';
 import { PlatformDetection, type Platform, type Target } from '../vendor/PlatformDetection.js';
 import { ZeebeDescriptor } from '../vendor/ZeebeDescriptor.js';
 import { ModdleParser } from '../xml/ModdleParser.js';
+import { XmlCharacters } from '../xml/XmlCharacters.js';
 import { BpmnDocument } from './BpmnDocument.js';
 import { BpmnElement } from './BpmnElement.js';
 import { BpmnTree } from './BpmnTree.js';
@@ -43,6 +44,9 @@ export class NewDocument {
   create(file?: string): BpmnDocument {
     const { options } = this;
     NewDocument.assertTarget(options.target);
+    if (options.processName && XmlCharacters.forbids(options.processName)) {
+      throw BpmnError.usage(`The name ${XmlCharacters.FORBIDDEN_MESSAGE}`);
+    }
     const moddle = ModdleParser.moddle();
     const registry = new IdRegistry();
     const { processId, definitionsId } = this.rootIds(IdStyle.of(options.conventions), registry);

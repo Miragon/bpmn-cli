@@ -28,6 +28,15 @@ describe('DocumentWriter', () => {
     expect(written.join('\n')).toContain(`${before} X`);
   });
 
+  it('writes a tab and a carriage return in an attribute as character references', async () => {
+    const document = await new DocumentReader().readForWrite(Fixtures.text('models/roundtrip/styled.bpmn'));
+    [...document.tree.walk()].find((element) => element.is('bpmn:Activity') && element.name)!.set('name', 'a\tb\rc');
+
+    const written = await new DocumentWriter().write(document);
+
+    expect(written).toContain('name="a&#9;b&#13;c"');
+  });
+
   it('does not write a list entry a file without lists never had', async () => {
     const text = Fixtures.text('models/roundtrip/listless.bpmn');
     const document = await new DocumentReader().readForWrite(text);
