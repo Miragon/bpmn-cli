@@ -137,6 +137,21 @@ describe('ElementTypeChange', () => {
     expect(complex.changes.warnings[0]?.message).toBe('activationCondition of gateway_complex (bpmn:FormalExpression) was dropped: a exclusiveGateway has no activationCondition');
   });
 
+  it('does not warn about a property the element never had', async () => {
+    const { changes } = await retyping('catch_timer', 'intermediateThrowEvent:link');
+
+    expect(changes.warnings.map(({ message }) => message).filter((message) => message.includes('parallelMultiple'))).toEqual([]);
+  });
+
+  it('warns about a property that was set to a value of its own', async () => {
+    const document = await Fixtures.readForWrite(RETYPE);
+    document.tree.require('catch_timer').set('parallelMultiple', true);
+
+    const changes = new ElementTypeChange(new EditSession(document)).retype({ op: 'retype', id: 'catch_timer', kind: 'intermediateThrowEvent:link' });
+
+    expect(changes.warnings.map(({ message }) => message)).toContain('parallelMultiple of catch_timer (true) was dropped: a intermediateThrowEvent has no parallelMultiple');
+  });
+
   it('keeps the default flow of a gateway that can have one, and tells of one that cannot', async () => {
     const inclusive = await retyping('gateway_choice', 'inclusiveGateway');
     const parallel = await retyping('gateway_choice', 'parallelGateway');
