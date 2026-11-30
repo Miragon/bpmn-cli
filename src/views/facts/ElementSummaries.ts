@@ -12,6 +12,7 @@ export class ElementSummaries {
   summary(element: BpmnElement, { zeebe = true }: { zeebe?: boolean } = {}): ElementSummary {
     const facts = new ElementFacts(element);
     const lane = element.is('bpmn:FlowNode') && !element.is('bpmn:BoundaryEvent') ? this.document.scopes.laneOf(element) : undefined;
+    const outgoing = [...this.document.flows.outgoing(element), ...this.document.flows.compensation(element)];
     return {
       ...facts.ref(),
       trigger: facts.trigger(),
@@ -19,7 +20,7 @@ export class ElementSummaries {
       documentation: facts.documentation(),
       props: facts.props({ zeebe }),
       lane: lane && new ElementFacts(lane).ref(),
-      outgoing: this.document.flows.outgoing(element).map((flow) => new ElementFacts(flow).outgoingFlow()),
+      outgoing: outgoing.map((flow) => new ElementFacts(flow).outgoingFlow()),
     };
   }
 }

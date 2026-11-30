@@ -12,6 +12,14 @@ describe('ElementSummaries', () => {
     expect(summary.outgoing.map(({ id }) => id)).toEqual(['Flow_Covered', 'Flow_NotCovered']);
   });
 
+  it('lists the compensation handler of a compensation boundary event as its outgoing link', async () => {
+    const document = await Fixtures.read('views/compensation.bpmn');
+
+    const summary = new ElementSummaries(document).summary(document.tree.require('Compensate_work'));
+
+    expect(summary.outgoing).toEqual([expect.objectContaining({ id: 'Association_undo', target: expect.objectContaining({ id: 'Undo' }) })]);
+  });
+
   it('leaves the lane to the host of a boundary event', async () => {
     const document = await Fixtures.read('models/views/claims.bpmn');
 

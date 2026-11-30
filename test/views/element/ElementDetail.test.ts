@@ -32,6 +32,12 @@ describe('ElementDetail', () => {
     expect(host.children?.map(({ id }) => id)).toEqual(['Event_AssessStart', 'Activity_CheckPolicy', 'Activity_RateDamage', 'Event_AssessEnd']);
   });
 
+  it('gives a compensation boundary event its compensation handler as the target', async () => {
+    const event = await view('Compensate_work', 'views/compensation.bpmn');
+
+    expect(event.to).toMatchObject([{ id: 'Undo', flow: { id: 'Association_undo' } }]);
+  });
+
   it('gives a sequence flow and a message flow their ends, a message flow with the pool', async () => {
     const flow = await view('Flow_Covered');
     expect([flow.from?.[0]?.id, flow.to?.[0]?.id]).toEqual(['Gateway_Covered', 'Activity_Pay']);
