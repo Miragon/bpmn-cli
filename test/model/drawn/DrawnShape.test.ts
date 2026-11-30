@@ -1,4 +1,4 @@
-import { DrawnPlane, DrawnShape, ElementHomes } from '../../../src/model/index.js';
+import { DrawnPlane, DrawnShape, ElementHomes, Point } from '../../../src/model/index.js';
 import { describe, expect, it } from 'vitest';
 import { Fixtures } from '../../support/Fixtures.js';
 
@@ -38,5 +38,17 @@ describe('DrawnShape', () => {
 
     expect([events.shape('task')?.isLabelledOutside, events.shape('event_first')?.isLabelledOutside]).toEqual([false, true]);
     expect([data.shape('data_read')?.isLabelledOutside, gateways.shape('gateway_join')?.isLabelledOutside]).toEqual([true, true]);
+  });
+
+  it('draws an event as a circle and a gateway as a diamond, a task as its box', async () => {
+    const events = await planeOf('scoring/label-clash.bpmn');
+    const gateways = await planeOf('scoring/join-tail.bpmn');
+    const event = events.shape('event_first')!;
+    const gateway = gateways.shape('gateway_join')!;
+    const corner = (shape: DrawnShape) => new Point(shape.bounds.right, shape.bounds.bottom);
+
+    expect(event.outline!.gapTo(corner(event))).toBeCloseTo((event.bounds.width / 2) * (Math.SQRT2 - 1));
+    expect(gateway.outline!.gapTo(corner(gateway))).toBeGreaterThan(0);
+    expect(events.shape('task')?.outline).toBeUndefined();
   });
 });

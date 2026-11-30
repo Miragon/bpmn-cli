@@ -15,4 +15,13 @@ describe('DetachedEdgeCriterion', () => {
 
     expect(problems).toEqual([{ kind: 'detachedEdge', ids: ['output', 'data_written'] }]);
   });
+
+  it('finds a flow ending on the box of an event or a gateway but off its circle or diamond', async () => {
+    const { problems } = new Scorer([new DetachedEdgeCriterion()]).score(await Fixtures.read('scoring/detached-outline.bpmn'));
+
+    expect(problems).toEqual([
+      { kind: 'detachedEdge', ids: ['flow_offCircle', 'start'] },
+      { kind: 'detachedEdge', ids: ['flow_offDiamond', 'gateway'] },
+    ]);
+  });
 });

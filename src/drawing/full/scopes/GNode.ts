@@ -1,4 +1,4 @@
-import { Box, type BpmnElement, type Point } from '../../../model/index.js';
+import { Box, RoundOutline, type BpmnElement, type Point } from '../../../model/index.js';
 import type { LaneBox } from './LaneBox.js';
 
 export type GNodeKind = 'start' | 'end' | 'event' | 'gateway' | 'task' | 'subProcess' | 'eventSubProcess';
@@ -116,6 +116,13 @@ export class GNode {
 
   get isEvent(): boolean {
     return this.kind === 'start' || this.kind === 'end' || this.kind === 'event';
+  }
+
+  get outline(): RoundOutline | undefined {
+    if (this.isEvent) {
+      return RoundOutline.circle(this.box);
+    }
+    return this.kind === 'gateway' ? RoundOutline.diamond(this.box) : undefined;
   }
 
   get keepsBoundaryLeft(): boolean {

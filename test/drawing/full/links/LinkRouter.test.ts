@@ -53,6 +53,21 @@ describe('LinkRouter', () => {
     expect(note.links[0]!.points.every((point) => point.y >= 50 && point.y <= 300)).toBe(true);
   });
 
+  it('ends a line that meets an event off its centre on the circle, not on the box', () => {
+    const sketch = new ScopeSketch().node('end', 'e', 0, 200);
+    const layout = sketch.layout();
+    const note = ScopeSketch.artifact('bpmn:TextAnnotation', 'note', 'annotation', { width: 100, height: 30 });
+    note.box = new Box(-120, 190, 100, 30);
+    note.links.push({ el: ScopeSketch.element('bpmn:Association', 'line'), id: 'line', from: note, to: sketch.at('e'), points: [] });
+    layout.artifacts.push(note);
+
+    new LinkRouter(layout, true).route();
+
+    const end = note.links[0]!.points.at(-1)!;
+    expect(end.x).toBeGreaterThan(sketch.at('e').box.x);
+    expect(Math.abs(sketch.at('e').outline!.gapTo(end))).toBeLessThanOrEqual(1);
+  });
+
   it('lets two annotation lines into one target join and draws a line to a flow', () => {
     const sketch = new ScopeSketch().node('task', 'a', 0, 200).node('task', 'b', 400, 200).flow('a', 'b');
     const layout = sketch.layout();
