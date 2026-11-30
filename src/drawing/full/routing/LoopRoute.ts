@@ -41,20 +41,21 @@ export class LoopRoute {
   }
 
   route(): Route {
-    if (this.hostOrSource === this.target) {
-      return { points: this.selfLoop() };
+    if (this.source === this.target) {
+      return this.selfLoop();
     }
     const band = this.area.bandOf(this.hostOrSource);
     const sameBand = band && band === this.area.bandOf(this.target) ? band : undefined;
     return this.take(this.pick([...this.waysBelow(sameBand), ...this.waysOverTop(sameBand), ...this.waysDirect()]));
   }
 
-  private selfLoop(): Point[] {
+  private selfLoop(): Route {
     const { box } = this.source;
     const x1 = box.x + box.width * 0.7;
     const x2 = box.x + box.width * 0.3;
     const loopY = box.bottom + LoopRoute.SELF_LOOP_DEPTH;
-    return [new Point(x1, box.bottom), new Point(x1, loopY), new Point(x2, loopY), new Point(x2, box.bottom)];
+    const points = [new Point(x1, box.bottom), new Point(x1, loopY), new Point(x2, loopY), new Point(x2, box.bottom)];
+    return { points, channel: { list: this.area.channels, y: loopY, x1: x2, x2: x1 } };
   }
 
   // A flow leaves an event or a gateway through a tip; off its row, the side of the box is beside the shape.

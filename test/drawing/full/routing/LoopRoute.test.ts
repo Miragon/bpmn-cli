@@ -19,6 +19,23 @@ describe('LoopRoute', () => {
     expect(route.channel?.list).toBeDefined();
   });
 
+  it('takes the channel of a flow from a task back to itself, so the scope grows around it', () => {
+    const scope = new ScopeSketch().node('task', 'a', 0, 0).flow('a', 'a', { back: true });
+
+    const { route, area } = routed(scope, 'a', 'a');
+
+    expect(route.channel).toMatchObject({ list: area.channels, y: 120 });
+  });
+
+  it('routes the flow of a boundary event back to its host like any loop, ending on the host', () => {
+    const scope = new ScopeSketch().node('task', 'host', 0, 0).boundary('b', 'host', 70).flow('b', 'host', { back: true });
+    const host = scope.at('host');
+
+    const { points } = routed(scope, 'b', 'host').route;
+
+    expect(points.at(-1)!.y).toBe(host.box.bottom);
+  });
+
   it('goes over the top when a shape blocks every way below', () => {
     const scope = new ScopeSketch().node('task', 'a', 0, 0).node('task', 'b', 300, 0).node('task', 'below_the_lane', -100, 100, { width: 600, height: 300 }).flow('b', 'a', { back: true });
     const layout = scope.layout();
