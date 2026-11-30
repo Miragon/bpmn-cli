@@ -22,6 +22,19 @@ describe('ScopeArtifactPlacer', () => {
     expect(loose.box.x).toBeGreaterThan(100);
   });
 
+  it('keeps the data of one node at least the 20 px apart that tidy asks for', () => {
+    const sketch = new ScopeSketch().node('task', 'a', 0, 0);
+    const layout = sketch.layout();
+    const [first, second] = [data('first'), data('second')];
+    first.anchorNode = sketch.at('a');
+    second.anchorNode = sketch.at('a');
+    layout.artifacts.push(first, second);
+
+    new ScopeArtifactPlacer(layout).placeAttached();
+
+    expect(second.box.x - first.box.right).toBeGreaterThanOrEqual(20);
+  });
+
   it('hangs data right of the line rising into a join', () => {
     const sketch = new ScopeSketch().node('task', 'a', 0, 0).node('task', 'low', 0, 300).node('gateway', 'join', 300, 15).flow('a', 'join').flow('low', 'join');
     const layout = sketch.layout();
