@@ -74,10 +74,12 @@ export class Drawing {
   }
 
   settle(before: OperationBefore): string[] {
-    this.translateRigidEdges(before);
+    const translations = this.translationsSince(before);
+    this.translateRigidEdges(before, translations);
     const rerouted: PlaneEdge[] = [];
     for (const edge of this.routeOrder(this.plane.edges.values())) {
-      if (this.routes.brokenEdge(edge, before.edges.get(edge)) && this.reroute(edge)) {
+      const stale = Drawing.leftBehind(edge, before, translations) || this.routes.brokenEdge(edge, before.edges.get(edge));
+      if (stale && this.reroute(edge)) {
         rerouted.push(edge);
       }
     }
@@ -103,8 +105,13 @@ export class Drawing {
     return false;
   }
 
-  private translateRigidEdges(before: OperationBefore): void {
-    const translations = this.translationsSince(before);
+  // A shape that moved on its own leaves its flows' ends where they were. Such an end can still lie on the
+  // shape's box, but no longer where the flow docked, so the damage checks alone do not notice it.
+  private static leftBehind(edge: PlaneEdge, before: OperationBefore, translations: ReadonlyMap<string, Translation>): boolean {
+    return before.unchanged(edge) && [edge.sourceId, edge.targetId].some((id) => !!id && translations.has(id));
+  }
+
+  private translateRigidEdges(before: OperationBefore, translations: ReadonlyMap<string, Translation>): void {
     for (const edge of this.plane.edges.values()) {
       const source = edge.sourceId ? translations.get(edge.sourceId) : undefined;
       const target = edge.targetId ? translations.get(edge.targetId) : undefined;
