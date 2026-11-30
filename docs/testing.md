@@ -33,7 +33,10 @@ What holds the code, from the fastest check to the slowest. The rules behind the
   `architecture.test.ts`, which fails when `docs/architecture.md` lacks a module or names a class that
   does not exist.
 - `test/fixtures/` runs the whole corpus: a no-op keeps every byte, random walks keep the DI complete and
-  deterministic, and every drawn shape passes bpmnlint's `standard-size`.
+  deterministic, every drawn shape passes bpmnlint's `standard-size`, and the 115 scenarios laid out in full
+  hold their `@miragon/rules/flow-connection-side` findings to `fixtures/drawing/full/flow-connection-side.json`,
+  a number that may only go down. That test first applies the `fix` of every implicit split, implicit join and
+  mixed gateway, since the rule assumes a model without them; the scenario files keep them for robustness.
 - `test/repo/` proves the guardrails on planted repositories, and `hygiene.test.ts` fails on private paths,
   control bytes and a dependency of a private package that the core lacks or pins differently.
 - Render's `packages/render/test/golden/` holds about 20 SVGs, so a shape or colour cannot change unseen.
