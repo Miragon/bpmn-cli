@@ -13,16 +13,48 @@ updates:
       prefix-development: chore
       include: scope
     cooldown:
-      default-days: 5
+      default-days: 7
       semver-major-days: 14
-      semver-minor-days: 5
-      semver-patch-days: 3
     groups:
       npm-minor-patch:
         applies-to: version-updates
         patterns: ['*']
         update-types: ['minor', 'patch']
       npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # npm, docs/: the VitePress site. The Miragon docs kit is built and tested with exactly
+  # these pins; they move by hand with a new kit release, the @miragon/docs-starter bump
+  # itself still arrives from Dependabot.
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      include: scope
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    ignore:
+      - dependency-name: vitepress
+      - dependency-name: vitepress-plugin-mermaid
+      - dependency-name: mermaid
+      - dependency-name: '@braintree/sanitize-url'
+      - dependency-name: cytoscape
+      - dependency-name: cytoscape-cose-bilkent
+      - dependency-name: dayjs
+      - dependency-name: debug
+    groups:
+      docs-minor-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      docs-security:
         applies-to: security-updates
         patterns: ['*']
 
@@ -37,7 +69,7 @@ updates:
       prefix: chore
       include: scope
     cooldown:
-      default-days: 5
+      default-days: 7
     groups:
       github-actions:
         applies-to: version-updates
