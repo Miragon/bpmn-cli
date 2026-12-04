@@ -9,7 +9,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@miragon/bpmnlint-plugin-rules": "0.24.0",
+    "@miragon/bpmnlint-plugin-rules": "0.24.1",
     "bpmn-moddle": "^10.2.0",
     "bpmnlint": "12.2.0"
   }
