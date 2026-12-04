@@ -105,5 +105,10 @@
     "ai",
     "agent",
     "layout"
-  ]
+  ],
+  "overrides": {
+    "@microsoft/api-extractor": {
+      "minimatch": "11.0.9"
+    }
+  }
 }
