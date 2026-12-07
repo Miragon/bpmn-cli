@@ -4,6 +4,7 @@ import { miragonDocs } from "@miragon/docs-starter"
 
 export default miragonDocs({
   repo: "Miragon/bpmn-cli",
+  siteUrl: "https://miragon.github.io",
   // The product name (corporate design: a tool is "Miragon" plus its name); the npm package
   // keeps its @miragon/bpmn-cli name and the command `bpmn`.
   title: "Miragon bpmn-cli",
