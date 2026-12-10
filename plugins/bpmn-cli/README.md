@@ -75,3 +75,15 @@ a Camunda 7 external task, a formatting request, a change plus a clean-up of a m
 where the look step matters, a German Camunda 8 request, and an unrelated question the skill
 must ignore) and how to run it are described in
 [evals/README.md](evals/README.md).
+
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and
+software architecture.
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own
+processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
+## License
+
+[MIT](https://github.com/Miragon/bpmn-cli/blob/main/LICENSE) © Miragon GmbH
