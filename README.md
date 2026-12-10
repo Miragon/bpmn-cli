@@ -87,6 +87,12 @@ Then ask in plain words: "Add a reminder timer on Check invoice". Updates and te
 
 Building and testing: [CONTRIBUTING.md](CONTRIBUTING.md). Outside pull requests are not accepted at the moment; issues are welcome.
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle) and [bpmnlint](https://github.com/bpmn-io/bpmnlint) by [bpmn.io](https://bpmn.io/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+
 ## License
 
 [MIT](LICENSE) © Miragon GmbH
