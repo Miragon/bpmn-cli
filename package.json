@@ -80,7 +80,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@microsoft/api-extractor": "7.60.2",
+    "@microsoft/api-extractor": "7.61.0",
     "@miragon/bpmn-lint": "0.0.0",
     "@miragon/bpmn-render": "0.0.0",
     "@swc/core": "1.16.22",
@@ -105,10 +105,5 @@
     "ai",
     "agent",
     "layout"
-  ],
-  "overrides": {
-    "@microsoft/api-extractor": {
-      "minimatch": "11.0.9"
-    }
-  }
+  ]
 }
