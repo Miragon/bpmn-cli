@@ -78,11 +78,9 @@ must ignore) and how to run it are described in
 
 ## Credits
 
-Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and
-software architecture.
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture.
 
-Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own
-processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
+Looking for more? See [our other tools](https://miragon.io/tools/), or learn BPMN with your own processes in our [BPMN training](https://miragon.io/trainings/bpmn-training/) (in German).
 
 ## License
 
