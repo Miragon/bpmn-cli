@@ -87,6 +87,10 @@ Then ask in plain words: "Add a reminder timer on Check invoice". Updates and te
 
 Building and testing: [CONTRIBUTING.md](CONTRIBUTING.md). Outside pull requests are not accepted at the moment; issues are welcome.
 
+## Sponsor
+
+We keep bpmn-cli open source and maintain it between client projects. If you or your agent model processes with it, we'd appreciate it if you give it a star on GitHub or [sponsor it](https://github.com/sponsors/Miragon).
+
 ## Credits
 
 Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle) and [bpmnlint](https://github.com/bpmn-io/bpmnlint) by [bpmn.io](https://bpmn.io/).
