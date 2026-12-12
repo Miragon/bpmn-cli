@@ -82,7 +82,7 @@ export class EdgeDamage {
     ] as const;
     return ends.flatMap(([id, point]) => {
       const shape = id ? this.plane.shapes.get(id) : undefined;
-      return shape && !shape.bounds.contains(point, Plane.DETACHED_GAP) ? [shape.id] : [];
+      return shape && (!shape.bounds.contains(point, Plane.DETACHED_GAP) || !!shape.outline?.misses(point)) ? [shape.id] : [];
     });
   }
 
