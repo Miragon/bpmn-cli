@@ -19,9 +19,8 @@ interface Grader {
 }
 
 const ROOT = join(import.meta.dirname, '..', '..');
-const PLUGIN = join(ROOT, 'skills', 'bpmn');
-const SKILL = PLUGIN;
-const EVALS = join(PLUGIN, 'evals');
+const SKILL = join(ROOT, 'skills', 'bpmn');
+const EVALS = join(SKILL, 'evals');
 const HELP_FOLDERS = ['guide', 'project', 'tables'];
 const REFERENCES = ['ops.md', 'formatting.md', 'camunda7.md', 'camunda8.md'];
 const RECIPES = join(SKILL, 'reference', 'recipes.md');
@@ -151,7 +150,7 @@ function pngSizeOf(file: string): number[] {
 }
 
 describe('plugin metadata', () => {
-  const manifest = JSON.parse(md(join(PLUGIN, '.claude-plugin', 'plugin.json'))) as Record<string, any>;
+  const manifest = JSON.parse(md(join(SKILL, '.claude-plugin', 'plugin.json'))) as Record<string, any>;
   const pluginVersion = pkg.version.includes('-rc.') ? manifest.version : pkg.version;
   const market = JSON.parse(md(join(ROOT, '.claude-plugin', 'marketplace.json'))) as Record<string, any>;
 
@@ -187,7 +186,7 @@ describe('plugin metadata', () => {
 });
 
 describe('the npm package', () => {
-  it('ships the skill without its evals', () => {
+  it('ships the skill without its evals and the plugin readme', () => {
     const packed = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: ROOT, encoding: 'utf8' });
     const tarballs = Object.values(JSON.parse(packed.stdout) as Record<string, { name: string; files: Array<{ path: string }> }>);
     const paths = tarballs.find(({ name }) => name === '@miragon/bpmn-cli')!.files.map(({ path }) => path);
@@ -196,6 +195,7 @@ describe('the npm package', () => {
     expect(paths).toContain('skills/bpmn/reference/ops.md');
     expect(paths).toContain('skills/bpmn/.claude-plugin/plugin.json');
     expect(paths.filter((path) => path.startsWith('skills/bpmn/evals/'))).toEqual([]);
+    expect(paths).not.toContain('skills/bpmn/README.md');
   }, SLOW);
 });
 

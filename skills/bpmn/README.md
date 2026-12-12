@@ -57,7 +57,7 @@ version of this plugin (Node 24+). It pre-approves only those two commands.
   to `bpmn guide <topics>`, so the CLI's own documentation stays the single source.
 
 This folder is the skill and the plugin root at once, and the npm package ships it (without
-`evals/`) in `skills/bpmn/`, so a project that pins `@miragon/bpmn-cli` can copy the skill of that
+`evals/` and this README) in `skills/bpmn/`, so a project that pins `@miragon/bpmn-cli` can copy the skill of that
 version for any agent ([the skill without the plugin](https://miragon.github.io/bpmn-cli/getting-started#the-skill-without-the-plugin)).
 
 The plugin's version is the package version: release-please bumps

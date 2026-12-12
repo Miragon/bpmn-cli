@@ -89,8 +89,10 @@ workflow can publish.
 ## The Claude Code plugin
 
 `skills/bpmn` is the agent skill and the plugin root at once (listed in the marketplace
-`.claude-plugin/marketplace.json`); the npm package ships it without its `evals/`, so the skill in a
-package always describes the CLI of that package. It carries the package's version. `release-please-config.json` names two `extra-files`, so every release PR also bumps:
+`.claude-plugin/marketplace.json`); the npm package ships it without `evals/` and the plugin's
+`README.md`, so the skill in a package always describes the CLI of that package. It carries the
+package's version. `release-please-config.json` names two `extra-files`, so every release PR also
+bumps:
 
 - `skills/bpmn/.claude-plugin/plugin.json` (`json` updater, `$.version`);
 - the pinned `npx -y @miragon/bpmn-cli@X.Y.Z` of `skills/bpmn/SKILL.md` (`generic`
@@ -108,6 +110,9 @@ The marketplace entry does not install the plugin from the marketplace checkout 
 from the branch `release` (`git-subdir` source, `ref: release`). The `plugin-release-branch` job moves
 that branch to the release tag only after `npm publish` succeeded. Users therefore never get a skill
 ahead of its CLI, or one that pins a version npm does not have yet. Nothing else pushes to `release`.
+A change to the marketplace entry's `path` reaches users at once, but the folder it names reaches
+`release` only with the next release: merge the release PR right after such a change, or installs
+and updates fail in between.
 
 If the job fails, `release` stays at the previous release and users keep it:
 
