@@ -7,6 +7,7 @@ type OutlineShape = 'circle' | 'diamond';
 // off the centre's row or column stops short of the shape that is drawn.
 export class RoundOutline {
   private static readonly STEPS = 40;
+  private static readonly TOUCH_GAP = 3;
 
   private constructor(
     private readonly box: Box,
@@ -30,6 +31,10 @@ export class RoundOutline {
     }
     const [halfWidth, halfHeight] = [width / 2, height / 2];
     return (dx / halfWidth + dy / halfHeight - 1) * ((halfWidth * halfHeight) / Math.hypot(halfWidth, halfHeight));
+  }
+
+  misses(end: Point): boolean {
+    return this.gapTo(end) > RoundOutline.TOUCH_GAP;
   }
 
   reach(end: Point, from: Point): Point {

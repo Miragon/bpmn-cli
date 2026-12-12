@@ -15,6 +15,13 @@ describe('RoundOutline', () => {
     expect(diamond.gapTo(new Point(25, 25))).toBeLessThan(0);
   });
 
+  it('calls an end that stops more than 3 px short of the outline a miss', () => {
+    expect(circle.misses(new Point(36, 6))).toBe(true);
+    expect(circle.misses(new Point(38, 18))).toBe(false);
+    expect(diamond.misses(new Point(0, 38))).toBe(true);
+    expect(diamond.misses(new Point(25, 25))).toBe(false);
+  });
+
   it('carries a line that stops on the box on along its last leg to the outline', () => {
     const docked = circle.reach(new Point(36, 6), new Point(80, 6));
 

@@ -38,6 +38,24 @@ describe('EdgeDamage', () => {
     expect(damage.broken(edge, before, false)).toBe(true);
   });
 
+  it('calls an end detached that stays near the box of an event but no longer touches its circle', async () => {
+    const plane = await planeOf();
+    const damage = new EdgeDamage(plane, new Set());
+    const edge = plane.edges.get('F4')!;
+    plane.shapes.get('E')!.bounds.x += 6;
+
+    expect(damage.detachedEnds(edge)).toEqual(['E']);
+  });
+
+  it('calls an end detached that stays near the box of a gateway but no longer touches the tip of its diamond', async () => {
+    const plane = await planeOf('models/incremental/orders.bpmn');
+    const damage = new EdgeDamage(plane, new Set());
+    const edge = plane.edges.get('F2')!;
+    plane.shapes.get('Gw_Split')!.bounds.x += 6;
+
+    expect(damage.detachedEnds(edge)).toEqual(['Gw_Split']);
+  });
+
   it('calls a line broken when a shape moved onto it, and not when it already cut that shape', async () => {
     const plane = await planeOf();
     const damage = new EdgeDamage(plane, new Set());
