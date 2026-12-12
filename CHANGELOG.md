@@ -1,5 +1,50 @@
 # Changelog
 
+## [0.11.0](https://github.com/Miragon/bpmn-cli/compare/v0.10.0...v0.11.0) (2026-12-12)
+
+
+### Features
+
+* join or fork several flows through one new gateway ([#187](https://github.com/Miragon/bpmn-cli/issues/187)) ([e38ae06](https://github.com/Miragon/bpmn-cli/commit/e38ae065a09d22e22e0e3bd7d529fbc72cbeb005)), closes [#183](https://github.com/Miragon/bpmn-cli/issues/183)
+* warn about a gateway that joins and forks at once ([#186](https://github.com/Miragon/bpmn-cli/issues/186)) ([18b8179](https://github.com/Miragon/bpmn-cli/commit/18b81790dff915cd5c5dcab32b5ebff11fdb02c6)), closes [#182](https://github.com/Miragon/bpmn-cli/issues/182)
+
+
+### Bug Fixes
+
+* **cli:** hint at name="A=B" when a name containing = is read as a key ([#199](https://github.com/Miragon/bpmn-cli/issues/199)) ([825b975](https://github.com/Miragon/bpmn-cli/commit/825b9759b77f35c6ff24fdab7bdb919b72620b8d))
+* **cli:** write through a symlink and keep the file mode ([#197](https://github.com/Miragon/bpmn-cli/issues/197)) ([e4b49e3](https://github.com/Miragon/bpmn-cli/commit/e4b49e310686912e4f33e0b8b2d5aa7871eec180))
+* **deps:** bump the npm-minor-patch group with 2 updates ([#216](https://github.com/Miragon/bpmn-cli/issues/216)) ([62eef56](https://github.com/Miragon/bpmn-cli/commit/62eef562ad88cc570e53d1defe14eab5109d275e))
+* **deps:** bump the npm-minor-patch group with 3 updates ([#169](https://github.com/Miragon/bpmn-cli/issues/169)) ([36d31a7](https://github.com/Miragon/bpmn-cli/commit/36d31a7da886d6cf75a7454af53d0c4720f07d46))
+* **deps:** bump the npm-minor-patch group with 4 updates ([#171](https://github.com/Miragon/bpmn-cli/issues/171)) ([b4840f1](https://github.com/Miragon/bpmn-cli/commit/b4840f161dc5d49f9464b21097973c1584505319))
+* **deps:** bump the npm-minor-patch group with 5 updates ([#174](https://github.com/Miragon/bpmn-cli/issues/174)) ([ea4ce61](https://github.com/Miragon/bpmn-cli/commit/ea4ce61354c1d582cf92007af47b0313e84a6892))
+* **deps:** bump the npm-minor-patch group with 5 updates ([#214](https://github.com/Miragon/bpmn-cli/issues/214)) ([cc44321](https://github.com/Miragon/bpmn-cli/commit/cc44321a7b6d39d7090fbc2670b099fc806ea0f0))
+* **deps:** bump the npm-minor-patch group with 6 updates ([#177](https://github.com/Miragon/bpmn-cli/issues/177)) ([0c6fb00](https://github.com/Miragon/bpmn-cli/commit/0c6fb007253aa790e423a096421aac5670bf2bd6))
+* **deps:** drop minimatch override now that api-extractor 7.61.0 ships minimatch 11 ([#220](https://github.com/Miragon/bpmn-cli/issues/220)) ([7ae2065](https://github.com/Miragon/bpmn-cli/commit/7ae2065bfe01f64ba4229192699b28d29af04592))
+* **deps:** override minimatch under api-extractor to patched 11.0.9 ([#212](https://github.com/Miragon/bpmn-cli/issues/212)) ([14b6017](https://github.com/Miragon/bpmn-cli/commit/14b601716a8a78126c91b20d9331cf1457057434))
+* **edit:** follow calledElement only when a process is renamed ([#195](https://github.com/Miragon/bpmn-cli/issues/195)) ([39bc8bd](https://github.com/Miragon/bpmn-cli/commit/39bc8bda7e1ce48bdaa9f35b9e398319e2ee8591))
+* **edit:** move a boundary event into the lane of its new host ([#201](https://github.com/Miragon/bpmn-cli/issues/201)) ([2db1b50](https://github.com/Miragon/bpmn-cli/commit/2db1b500a4056cb9fb2be212781b32a842da8d2f))
+* **edit:** read a FEEL duration, FEEL cycle or cron timer as such, not as a date ([#203](https://github.com/Miragon/bpmn-cli/issues/203)) ([cdef9f1](https://github.com/Miragon/bpmn-cli/commit/cdef9f101e0001363eaeff4cc92798f8724d3b18))
+* **edit:** refuse a code change on an error that other events share ([#202](https://github.com/Miragon/bpmn-cli/issues/202)) ([163669a](https://github.com/Miragon/bpmn-cli/commit/163669ab5084679593e682003c6b4a46401de041))
+* **edit:** retype warns only about properties that were set ([#200](https://github.com/Miragon/bpmn-cli/issues/200)) ([b2c170d](https://github.com/Miragon/bpmn-cli/commit/b2c170d4c4089423b57d670ac72a66ac4ecb2e6b))
+* **edit:** treat keys named like Object.prototype members as unknown ([#198](https://github.com/Miragon/bpmn-cli/issues/198)) ([585216d](https://github.com/Miragon/bpmn-cli/commit/585216de73ab6a8d28a493083b15c316332f12b9))
+* **layout:** compact does not shrink a sub-process further on every run ([#210](https://github.com/Miragon/bpmn-cli/issues/210)) ([2bca10d](https://github.com/Miragon/bpmn-cli/commit/2bca10d0461414babaecb4d6dc44824e112b03ca))
+* **layout:** dock a data line beside a flow's end, not on it ([#193](https://github.com/Miragon/bpmn-cli/issues/193)) ([9f5d948](https://github.com/Miragon/bpmn-cli/commit/9f5d948448f8ba6467a2e25399119124d7da7aec)), closes [#181](https://github.com/Miragon/bpmn-cli/issues/181)
+* **layout:** draw a flow from a boundary event to its host and a self-loop inside a sub-process correctly ([#208](https://github.com/Miragon/bpmn-cli/issues/208)) ([2a7c8ec](https://github.com/Miragon/bpmn-cli/commit/2a7c8ec4941a50ac65a4cf132be2e016bb6d9b9e))
+* **layout:** end an association on the circle or diamond when only part of the diagram is redrawn ([#224](https://github.com/Miragon/bpmn-cli/issues/224)) ([8549b84](https://github.com/Miragon/bpmn-cli/commit/8549b842832f851fa3a6d5d2b5fd488b660b7e38))
+* **layout:** end lines on events and gateways, not beside them ([#180](https://github.com/Miragon/bpmn-cli/issues/180)) ([3b8c2c2](https://github.com/Miragon/bpmn-cli/commit/3b8c2c2bdc661ddb0c92a0ec871f4287bfaad3eb))
+* **layout:** enter an activity above on its left side ([#191](https://github.com/Miragon/bpmn-cli/issues/191)) ([f441aaa](https://github.com/Miragon/bpmn-cli/commit/f441aaa7502f845018c0c741adfe9025a2fdc245)), closes [#181](https://github.com/Miragon/bpmn-cli/issues/181)
+* **layout:** keep data elements of one node 20 px apart, as tidy expects ([#209](https://github.com/Miragon/bpmn-cli/issues/209)) ([1aef99e](https://github.com/Miragon/bpmn-cli/commit/1aef99ee685c2ba6feada497bb7620b94cbd0e20))
+* **layout:** keep shapes out of foreign sub-processes and pools from overlapping ([#175](https://github.com/Miragon/bpmn-cli/issues/175)) ([7964811](https://github.com/Miragon/bpmn-cli/commit/796481173e34dc6b27c97be621f69599ddc30c1c))
+* **layout:** leave an activity on its right when the flow drops to a lower row ([#189](https://github.com/Miragon/bpmn-cli/issues/189)) ([a88e835](https://github.com/Miragon/bpmn-cli/commit/a88e835912769add1ed070a0da15183af22b2840)), closes [#181](https://github.com/Miragon/bpmn-cli/issues/181)
+* **layout:** lift a lone branch from below into a lane's lowest row ([#194](https://github.com/Miragon/bpmn-cli/issues/194)) ([fab61b1](https://github.com/Miragon/bpmn-cli/commit/fab61b1c2b464ccc25f4dfd95be85d83a83c53ec)), closes [#185](https://github.com/Miragon/bpmn-cli/issues/185)
+* **layout:** pack the rows of a lane ([#192](https://github.com/Miragon/bpmn-cli/issues/192)) ([8da7cf6](https://github.com/Miragon/bpmn-cli/commit/8da7cf678e0fb5a048007b1ea059dc81a3bb8d68))
+* **layout:** reroute a flow whose end no longer touches the circle or diamond it ends on ([#225](https://github.com/Miragon/bpmn-cli/issues/225)) ([e3184e8](https://github.com/Miragon/bpmn-cli/commit/e3184e80f9c74cc99d24951b5045d4c489f5b24c))
+* **layout:** reroute the flows a moved shape leaves behind ([#179](https://github.com/Miragon/bpmn-cli/issues/179)) ([8d3b5a4](https://github.com/Miragon/bpmn-cli/commit/8d3b5a45029d86da6cfa8d043fa998448c9cfe84))
+* **model:** keep comments and formatting when an id is renamed ([#196](https://github.com/Miragon/bpmn-cli/issues/196)) ([33f80e3](https://github.com/Miragon/bpmn-cli/commit/33f80e34d11e0d75bedcf3720bc2865a1de98054))
+* **model:** refuse XML-forbidden control characters and escape tab and CR in attributes ([#204](https://github.com/Miragon/bpmn-cli/issues/204)) ([4e26211](https://github.com/Miragon/bpmn-cli/commit/4e26211d7473fd2f8b7d2ceca9af45b19dd3992c))
+* **render:** a missing PNG rasteriser is E_RENDER, not E_INTERNAL ([#206](https://github.com/Miragon/bpmn-cli/issues/206)) ([db726c9](https://github.com/Miragon/bpmn-cli/commit/db726c9ad29dbb4829227a1c19ae8257099775f1))
+* **views:** show the compensation handler of a compensation boundary event ([#207](https://github.com/Miragon/bpmn-cli/issues/207)) ([ff19d4a](https://github.com/Miragon/bpmn-cli/commit/ff19d4af472025f8b16ab07e96d8b4eb97f7aa42))
+
 ## [0.10.0](https://github.com/Miragon/bpmn-cli/compare/v0.9.0...v0.10.0) (2026-11-02)
 
 
