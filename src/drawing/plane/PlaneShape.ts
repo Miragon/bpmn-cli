@@ -1,4 +1,4 @@
-import { Box, type BpmnElement, DiagramIndex, type ShapeDrawing } from '../../model/index.js';
+import { Box, type BpmnElement, DiagramIndex, RoundOutline, type ShapeDrawing } from '../../model/index.js';
 
 export type ShapeKind = 'task' | 'subProcess' | 'event' | 'gateway' | 'boundary' | 'data' | 'annotation' | 'participant' | 'lane' | 'group' | 'other';
 
@@ -51,6 +51,13 @@ export class PlaneShape {
   static storedLabel(planeElement: BpmnElement | undefined, label: Box | undefined): Box | undefined {
     const bounds = planeElement?.peek<BpmnElement>('label')?.peek<BpmnElement>('bounds');
     return label ? PlaneShape.storedBox(bounds, label) : DiagramIndex.boxOf(bounds);
+  }
+
+  get outline(): RoundOutline | undefined {
+    if (this.kind === 'event' || this.kind === 'boundary') {
+      return RoundOutline.circle(this.bounds);
+    }
+    return this.kind === 'gateway' ? RoundOutline.diamond(this.bounds) : undefined;
   }
 
   get isLeaf(): boolean {
