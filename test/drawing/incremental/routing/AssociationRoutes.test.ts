@@ -3,6 +3,7 @@ import { AssociationRoutes } from '../../../../src/drawing/incremental/routing/A
 import { EdgeDamage } from '../../../../src/drawing/incremental/routing/EdgeDamage.js';
 import { PlaneEdge } from '../../../../src/drawing/plane/PlaneEdge.js';
 import { PlaneReader } from '../../../../src/drawing/plane/PlaneReader.js';
+import { RoundOutline } from '../../../../src/model/index.js';
 import { Fixtures } from '../../../support/Fixtures.js';
 import { Polyline } from '../../../support/ModelValues.js';
 
@@ -44,6 +45,15 @@ describe('AssociationRoutes', () => {
     plane.shapes.get('E3')!.bounds.translate(-140, -30);
 
     expect(routesOf(plane, ['E3']).route(edge, [])!.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('ends an association on the circle of an event, not on its box', async () => {
+    const plane = await planeOf();
+    const edge = plane.edges.get('As')!;
+    edge.sourceId = 'E3';
+    const points = routesOf(plane).route(edge, [])!;
+
+    expect(RoundOutline.circle(plane.shapes.get('E3')!.bounds).gapTo(points[0]!)).toBeLessThanOrEqual(1);
   });
 
   it('has no route without both anchors', async () => {

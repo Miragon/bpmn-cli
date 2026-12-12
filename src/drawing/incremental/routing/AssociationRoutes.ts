@@ -66,9 +66,22 @@ export class AssociationRoutes {
     return new Polyline(points).segments().reduce((sum, { start, end }) => sum + Math.abs(end.x - start.x) + Math.abs(end.y - start.y), base);
   }
 
+  private static dockedOnOutlines(points: Point[] | undefined, source: PlaneShape | undefined, target: PlaneShape | undefined): Point[] | undefined {
+    if (!points || points.length < 2) {
+      return points;
+    }
+    const start = source?.outline?.reach(points[0]!, points[1]!) ?? points[0]!;
+    const end = target?.outline?.reach(points.at(-1)!, points.at(-2)!) ?? points.at(-1)!;
+    return new Polyline([start, ...points.slice(1, -1), end]).rounded();
+  }
+
   route(edge: PlaneEdge, lines: readonly Point[][]): Point[] | undefined {
     const source = edge.sourceId ? this.plane.shapes.get(edge.sourceId) : undefined;
     const target = edge.targetId ? this.plane.shapes.get(edge.targetId) : undefined;
+    return AssociationRoutes.dockedOnOutlines(this.routeBetween(edge, source, target, lines), source, target);
+  }
+
+  private routeBetween(edge: PlaneEdge, source: PlaneShape | undefined, target: PlaneShape | undefined, lines: readonly Point[][]): Point[] | undefined {
     const sourceAnchor = this.anchorOf(edge.sourceId);
     const targetAnchor = this.anchorOf(edge.targetId);
     if (!sourceAnchor || !targetAnchor) {
