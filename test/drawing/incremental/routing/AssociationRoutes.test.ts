@@ -3,9 +3,8 @@ import { AssociationRoutes } from '../../../../src/drawing/incremental/routing/A
 import { EdgeDamage } from '../../../../src/drawing/incremental/routing/EdgeDamage.js';
 import { PlaneEdge } from '../../../../src/drawing/plane/PlaneEdge.js';
 import { PlaneReader } from '../../../../src/drawing/plane/PlaneReader.js';
-import { RoundOutline } from '../../../../src/model/index.js';
 import { Fixtures } from '../../../support/Fixtures.js';
-import { Polyline } from '../../../support/ModelValues.js';
+import { Polyline, RoundOutline } from '../../../support/ModelValues.js';
 
 describe('AssociationRoutes', () => {
   async function planeOf(path = 'models/incremental/collabnote.bpmn') {
