@@ -75,7 +75,7 @@ The plugin makes Claude use the CLI instead of writing XML, and render and valid
 /plugin install bpmn-cli@miragon-bpmn
 ```
 
-Then ask in plain words: "Add a reminder timer on Check invoice". Updates and team setup: [Claude Code plugin](https://miragon.github.io/bpmn-cli/getting-started#claude-code-plugin). Other agents run the CLI directly; `bpmn guide` is written for them.
+Then ask in plain words: "Add a reminder timer on Check invoice". Updates and team setup: [Claude Code plugin](https://miragon.github.io/bpmn-cli/getting-started#claude-code-plugin). The npm package ships the same skill in `skills/bpmn/`, for other agents or a pinned copy: [the skill without the plugin](https://miragon.github.io/bpmn-cli/getting-started#the-skill-without-the-plugin). Agents without skills run the CLI directly; `bpmn guide` is written for them.
 
 ## Help and feedback
 

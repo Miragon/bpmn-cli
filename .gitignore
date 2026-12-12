@@ -6,7 +6,7 @@ dist/
 coverage/
 *.tgz
 .claude/worktrees/
-plugins/bpmn-cli/evals/results/
+skills/bpmn/evals/results/
 .bpmn-render/
 .claude/logs/
 docs/.vitepress/cache/

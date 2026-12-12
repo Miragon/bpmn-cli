@@ -30,6 +30,8 @@
     "assets",
     "bin",
     "dist",
+    "skills",
+    "!skills/bpmn/evals",
     "README.md"
   ],
   "sideEffects": [

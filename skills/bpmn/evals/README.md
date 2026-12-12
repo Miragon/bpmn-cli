@@ -57,8 +57,8 @@ the per-user cache directory works for a copy of node, the built CLI and the shi
 suite:
 
 ```
-claude plugin eval plugins/bpmn-cli --case build-order-to-cash --runs 1 --ablation none --scaffold --allow-tools Bash Write Edit
-claude plugin eval plugins/bpmn-cli --scaffold --allow-tools Bash Write Edit --judge-model sonnet
+claude plugin eval skills/bpmn --case build-order-to-cash --runs 1 --ablation none --scaffold --allow-tools Bash Write Edit
+claude plugin eval skills/bpmn --scaffold --allow-tools Bash Write Edit --judge-model sonnet
 ```
 
 - `--scaffold` runs the cases' `scaffold.sh` (it writes the fixture model into the empty

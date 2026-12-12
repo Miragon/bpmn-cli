@@ -88,11 +88,12 @@ workflow can publish.
 
 ## The Claude Code plugin
 
-`plugins/bpmn-cli` (listed in the marketplace `.claude-plugin/marketplace.json`) carries the package's
-version. `release-please-config.json` names two `extra-files`, so every release PR also bumps:
+`skills/bpmn` is the agent skill and the plugin root at once (listed in the marketplace
+`.claude-plugin/marketplace.json`); the npm package ships it without its `evals/`, so the skill in a
+package always describes the CLI of that package. It carries the package's version. `release-please-config.json` names two `extra-files`, so every release PR also bumps:
 
-- `plugins/bpmn-cli/.claude-plugin/plugin.json` (`json` updater, `$.version`);
-- the pinned `npx -y @miragon/bpmn-cli@X.Y.Z` of `plugins/bpmn-cli/skills/bpmn/SKILL.md` (`generic`
+- `skills/bpmn/.claude-plugin/plugin.json` (`json` updater, `$.version`);
+- the pinned `npx -y @miragon/bpmn-cli@X.Y.Z` of `skills/bpmn/SKILL.md` (`generic`
   updater: it replaces the version on every line that carries the marker `x-release-please-version`,
   so a new line with a pinned version needs the marker too).
 

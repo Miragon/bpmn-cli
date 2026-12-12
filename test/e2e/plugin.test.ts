@@ -19,8 +19,8 @@ interface Grader {
 }
 
 const ROOT = join(import.meta.dirname, '..', '..');
-const PLUGIN = join(ROOT, 'plugins', 'bpmn-cli');
-const SKILL = join(PLUGIN, 'skills', 'bpmn');
+const PLUGIN = join(ROOT, 'skills', 'bpmn');
+const SKILL = PLUGIN;
 const EVALS = join(PLUGIN, 'evals');
 const HELP_FOLDERS = ['guide', 'project', 'tables'];
 const REFERENCES = ['ops.md', 'formatting.md', 'camunda7.md', 'camunda8.md'];
@@ -166,7 +166,7 @@ describe('plugin metadata', () => {
     expect(market.name).toBe('miragon-bpmn');
     expect(market.plugins).toHaveLength(1);
     expect(market.plugins[0].name).toBe(manifest.name);
-    expect(market.plugins[0].source).toEqual({ source: 'git-subdir', url: 'https://github.com/Miragon/bpmn-cli.git', path: 'plugins/bpmn-cli', ref: 'release' });
+    expect(market.plugins[0].source).toEqual({ source: 'git-subdir', url: 'https://github.com/Miragon/bpmn-cli.git', path: 'skills/bpmn', ref: 'release' });
     expect(existsSync(join(ROOT, market.plugins[0].source.path, '.claude-plugin', 'plugin.json'))).toBe(true);
     expect(market.plugins[0].version).toBeUndefined();
   });
@@ -176,14 +176,27 @@ describe('plugin metadata', () => {
     const extra = config.packages['.']['extra-files'] as Array<Record<string, string>>;
     const pinned = md(join(SKILL, 'SKILL.md')).split('\n').filter((line) => /@miragon\/bpmn-cli@\d/.test(line));
 
-    expect(extra).toContainEqual({ type: 'json', path: 'plugins/bpmn-cli/.claude-plugin/plugin.json', jsonpath: '$.version' });
-    expect(extra).toContainEqual({ type: 'generic', path: 'plugins/bpmn-cli/skills/bpmn/SKILL.md' });
+    expect(extra).toContainEqual({ type: 'json', path: 'skills/bpmn/.claude-plugin/plugin.json', jsonpath: '$.version' });
+    expect(extra).toContainEqual({ type: 'generic', path: 'skills/bpmn/SKILL.md' });
     expect(pinned.length).toBeGreaterThan(0);
     for (const line of pinned) {
       expect(line).toContain('x-release-please-version');
       expect(line).toContain(`@miragon/bpmn-cli@${pluginVersion}`);
     }
   });
+});
+
+describe('the npm package', () => {
+  it('ships the skill without its evals', () => {
+    const packed = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: ROOT, encoding: 'utf8' });
+    const tarballs = Object.values(JSON.parse(packed.stdout) as Record<string, { name: string; files: Array<{ path: string }> }>);
+    const paths = tarballs.find(({ name }) => name === '@miragon/bpmn-cli')!.files.map(({ path }) => path);
+
+    expect(paths).toContain('skills/bpmn/SKILL.md');
+    expect(paths).toContain('skills/bpmn/reference/ops.md');
+    expect(paths).toContain('skills/bpmn/.claude-plugin/plugin.json');
+    expect(paths.filter((path) => path.startsWith('skills/bpmn/evals/'))).toEqual([]);
+  }, SLOW);
 });
 
 describe('the skill', () => {

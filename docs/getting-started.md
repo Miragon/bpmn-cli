@@ -111,6 +111,23 @@ then restart Claude Code. To give a whole team the plugin, commit this to `.clau
 }
 ```
 
+## The skill without the plugin
+
+The npm package ships the plugin's skill in `skills/bpmn/` (`SKILL.md` and `reference/`), written
+for the commands of that version. To pin the CLI and the skill together, for Claude Code without
+the plugin or for another agent that reads skills, install the package in the project and copy the
+skill into the folder your agent reads skills from, here `.claude/skills/`:
+
+```sh
+npm install --save-dev @miragon/bpmn-cli
+mkdir -p .claude/skills/bpmn
+cp -R node_modules/@miragon/bpmn-cli/skills/bpmn/SKILL.md node_modules/@miragon/bpmn-cli/skills/bpmn/reference .claude/skills/bpmn/
+```
+
+Copy it again after each upgrade. Use the copy instead of the plugin, not next to it, or Claude Code
+lists the skill twice. `claude --plugin-dir node_modules/@miragon/bpmn-cli/skills/bpmn` loads the
+plugin of the installed version for one session.
+
 ## Troubleshooting
 
 | problem | fix |
