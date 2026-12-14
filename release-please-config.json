@@ -11,7 +11,7 @@
       "extra-files": [
         {
           "type": "json",
-          "path": "skills/bpmn/.claude-plugin/plugin.json",
+          "path": "skills/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {

@@ -125,7 +125,7 @@ cp -R node_modules/@miragon/bpmn-cli/skills/bpmn/SKILL.md node_modules/@miragon/
 ```
 
 Copy it again after each upgrade. Use the copy instead of the plugin, not next to it, or Claude Code
-lists the skill twice. `claude --plugin-dir node_modules/@miragon/bpmn-cli/skills/bpmn` loads the
+lists the skill twice. `claude --plugin-dir node_modules/@miragon/bpmn-cli/skills` loads the
 plugin of the installed version for one session.
 
 ## Troubleshooting

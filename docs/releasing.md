@@ -88,13 +88,13 @@ workflow can publish.
 
 ## The Claude Code plugin
 
-`skills/bpmn` is the agent skill and the plugin root at once (listed in the marketplace
-`.claude-plugin/marketplace.json`); the npm package ships it without `evals/` and the plugin's
-`README.md`, so the skill in a package always describes the CLI of that package. It carries the
-package's version. `release-please-config.json` names two `extra-files`, so every release PR also
+`skills/` is the Claude Code plugin (listed in the marketplace `.claude-plugin/marketplace.json`):
+its `plugin.json` loads every skill folder next to it (`"skills": ["./"]`), here `skills/bpmn/`. The
+npm package ships the folder without `evals/` and the plugin's `README.md`, so the skill in a package
+always describes the CLI of that package. The plugin carries the package's version. `release-please-config.json` names two `extra-files`, so every release PR also
 bumps:
 
-- `skills/bpmn/.claude-plugin/plugin.json` (`json` updater, `$.version`);
+- `skills/.claude-plugin/plugin.json` (`json` updater, `$.version`);
 - the pinned `npx -y @miragon/bpmn-cli@X.Y.Z` of `skills/bpmn/SKILL.md` (`generic`
   updater: it replaces the version on every line that carries the marker `x-release-please-version`,
   so a new line with a pinned version needs the marker too).

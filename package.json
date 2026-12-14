@@ -31,8 +31,8 @@
     "bin",
     "dist",
     "skills",
-    "!skills/bpmn/evals",
-    "!skills/bpmn/README.md",
+    "!skills/evals",
+    "!skills/README.md",
     "README.md"
   ],
   "sideEffects": [

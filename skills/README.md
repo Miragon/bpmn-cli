@@ -23,7 +23,7 @@ marketplace under `/plugin` > Marketplaces.
 The skill runs `bpmn` when it is on `PATH`, else `npx -y @miragon/bpmn-cli@<version>` with the
 version of this plugin (Node 24+). It pre-approves only those two commands.
 
-- `SKILL.md` - the standing rules and the core loop; `reference/` - batch
+- `bpmn/SKILL.md` - the standing rules and the core loop; `bpmn/reference/` - batch
   format, formatting, Camunda 7, Camunda 8, complete recipes and the way from the CLI of 0.9 and earlier,
   loaded when needed
 - `evals/` - the eval suite (`claude plugin eval`), see [evals/README.md](evals/README.md)
@@ -56,22 +56,22 @@ version of this plugin (Node 24+). It pre-approves only those two commands.
   Camunda 8 and complete recipes; for everything else the skill sends Claude
   to `bpmn guide <topics>`, so the CLI's own documentation stays the single source.
 
-This folder is the skill and the plugin root at once, and the npm package ships it (without
-`evals/` and this README) in `skills/bpmn/`, so a project that pins `@miragon/bpmn-cli` can copy the skill of that
-version for any agent ([the skill without the plugin](https://miragon.github.io/bpmn-cli/getting-started#the-skill-without-the-plugin)).
+This folder is the plugin: `.claude-plugin/plugin.json` loads every skill folder next to it
+(`"skills": ["./"]`). The npm package ships it without `evals/` and this README, so a project that
+pins `@miragon/bpmn-cli` can copy the skill of that version for any agent ([the skill without the plugin](https://miragon.github.io/bpmn-cli/getting-started#the-skill-without-the-plugin)).
 
 The plugin's version is the package version: release-please bumps
 `.claude-plugin/plugin.json` and the pinned `npx` version of the skill in each
-release PR ([docs/releasing.md](../../docs/releasing.md)). `test/e2e/plugin.test.ts` (part of `npm test`)
+release PR ([docs/releasing.md](../docs/releasing.md)). `test/e2e/plugin.test.ts` (part of `npm test`)
 keeps the skill honest: it runs every recipe and reference example and the look step's render
 against the CLI built from `src/`, and that the versions agree. `test/contract/names.test.ts` checks
 that every command and flag the skill mentions exists. To work on the plugin:
 
 ```
-claude plugin validate --strict skills/bpmn        # the plugin (CI runs both)
+claude plugin validate --strict skills             # the plugin (CI runs both)
 claude plugin validate --strict .                  # the marketplace
-claude --plugin-dir skills/bpmn                    # a session with the local plugin loaded
-claude plugin eval skills/bpmn --scaffold --allow-tools Bash Write Edit
+claude --plugin-dir skills                         # a session with the local plugin loaded
+claude plugin eval skills --scaffold --allow-tools Bash Write Edit
 ```
 
 The eval suite (seven cases: an order-to-cash model from scratch, a change to a hand-drawn model,

@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run gate
 
-  # skills/bpmn and .claude-plugin/marketplace.json. Validation is local: no login, no API key.
+  # skills and .claude-plugin/marketplace.json. Validation is local: no login, no API key.
   # Claude Code is pinned so that a new release's checks do not fail an unrelated pull request;
   # bump it from time to time (`npm view @anthropic-ai/claude-code dist-tags`).
   plugin:
@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install -g @anthropic-ai/claude-code@2.1.296
-      - run: claude plugin validate --strict skills/bpmn
+      - run: claude plugin validate --strict skills
       - run: claude plugin validate --strict .
 
   # The corporate identity: brand-lint finds no hard violation in the docs and the README (rules
