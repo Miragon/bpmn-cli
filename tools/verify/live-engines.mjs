@@ -27,7 +27,7 @@ const C7_API = { rest: '/engine-rest', readyPath: '/version', isReady: () => tru
 const C8_API = { rest: '/v2', readyPath: '/topology', isReady: ({ brokers }) => brokers?.[0]?.partitions?.[0]?.health === 'healthy' };
 
 const ENGINES = [
-  { name: 'camunda7', image: 'docker.io/camunda/camunda-bpm-platform:run-7.24.0', platform: 'c7', ...C7_API },
+  { name: 'camunda7', image: 'docker.io/bpmcrafters/camunda-bpm-platform:run-7.24.0', platform: 'c7', ...C7_API },
   { name: 'cibseven', image: 'docker.io/cibseven/cibseven:run-2.2.0', platform: 'c7', ...C7_API },
   { name: 'operaton', image: 'docker.io/operaton/operaton:2.1.5', platform: 'c7', ...C7_API, readsOperaton: true },
   { name: 'camunda8', image: 'docker.io/camunda/camunda:8.9.22', platform: 'c8', ...C8_API, env: C8_SETTINGS },
