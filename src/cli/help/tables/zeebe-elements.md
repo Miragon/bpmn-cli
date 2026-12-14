@@ -30,6 +30,6 @@
 - `zeebe:taskListener` in zeebe:taskListeners: eventType retries type
 - `zeebe:versionTag` single: value
 - `zeebe:adHoc` single: activeElementsCollection outputCollection outputElement
-- `zeebe:conditionalFilter` single on `definition.`: variableNames variableEvents
+- `zeebe:conditionalFilter` single on `definition.`: variableEvents
 - `zeebe:agentDefinition`: agentType
 - `zeebe:publishMessage` single on `definition.`: correlationKey messageId timeToLive
