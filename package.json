@@ -71,7 +71,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@miragon/bpmnlint-plugin-rules": "0.25.0",
+    "@miragon/bpmnlint-plugin-rules": "0.26.0",
     "@resvg/resvg-wasm": "2.6.2",
     "bpmn-moddle": "^10.2.0",
     "bpmnlint": "12.2.0",
@@ -80,23 +80,23 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@microsoft/api-extractor": "7.61.0",
     "@miragon/bpmn-lint": "0.0.0",
     "@miragon/bpmn-render": "0.0.0",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "5.1.2",
     "camunda-bpmn-moddle": "8.0.2",
     "dependency-cruiser": "18.9.0",
     "esbuild": "^0.28.2",
     "jscpd": "5.4.3",
-    "knip": "6.49.0",
-    "oxc-parser": "0.160.0",
+    "knip": "6.53.0",
+    "oxc-parser": "0.161.0",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2",
     "vitest": "5.1.2",
-    "zeebe-bpmn-moddle": "2.0.0"
+    "zeebe-bpmn-moddle": "2.0.1"
   },
   "keywords": [
     "bpmn",
