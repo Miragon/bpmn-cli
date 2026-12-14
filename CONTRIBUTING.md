@@ -65,7 +65,8 @@ and bench: [docs/testing.md](docs/testing.md). The rules behind them: [how code 
   its `miragonDocs()`, and the kit sets the theme, the colours light and dark, the GitHub-style
   heading anchors and the legal row. A new kit comes with an update of that package.
   `.miragon/brand.json` switches brand-lint on for the docs and the README.
-- `plugins/bpmn-cli/`: the Claude Code plugin (see its [README](plugins/bpmn-cli/README.md)).
+- `skills/`: the agent skills (`skills/bpmn/`), which are also the Claude Code plugin and ship in the
+  npm package without `evals/` (see its [README](skills/README.md)).
 
 ### Dependencies
 

@@ -11,7 +11,7 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/Miragon/bpmn-cli.git",
-        "path": "plugins/bpmn-cli",
+        "path": "skills",
         "ref": "release"
       },
       "description": "A skill that creates, reads, changes, formats and validates BPMN 2.0 models (.bpmn) with @miragon/bpmn-cli: semantic edits by id, the drawing kept, Camunda 7 and Camunda 8 details, no XML by hand.",

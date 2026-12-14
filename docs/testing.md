@@ -27,7 +27,8 @@ What holds the code, from the fastest check to the slowest. The rules behind the
   what moddle or commander do, one behaviour twice. A class with more than 20 cases splits; an `it.each`
   over corpus rows counts as one case.
 - `test/e2e/` runs the CLI in-process per command group, with one spawn smoke test, `golden.test.ts`
-  over `fixtures/cli/`, and `plugin.test.ts`, which holds the plugin to `package.json`.
+  over `fixtures/cli/`, and `plugin.test.ts`, which holds the plugin to `package.json` and checks
+  with `npm pack --dry-run` that the package ships the skill without its evals.
 - `test/contract/` holds what consumers rely on: the ten exports, the result
   fixtures, the cost of one write (`WriteCost.test.ts`), the names of the guide, the skill and the hints, and
   `architecture.test.ts`, which fails when `docs/architecture.md` lacks a module or names a class that

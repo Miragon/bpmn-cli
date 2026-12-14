@@ -30,6 +30,9 @@
     "assets",
     "bin",
     "dist",
+    "skills",
+    "!skills/evals",
+    "!skills/README.md",
     "README.md"
   ],
   "sideEffects": [
