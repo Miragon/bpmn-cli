@@ -3,12 +3,16 @@ export class Phrase {
 
   constructor(private readonly text: string) {}
 
+  static quote(text: string): string {
+    return `"${text.replace(/[\\"]/g, '\\$&')}"`;
+  }
+
   get flat(): string {
     return this.text.replace(/\s+/g, ' ').trim();
   }
 
   get quoted(): string {
-    return `"${this.flat.replace(/"/g, '\\"')}"`;
+    return Phrase.quote(this.flat);
   }
 
   cut(max: number): string {

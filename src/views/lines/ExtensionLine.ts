@@ -53,7 +53,7 @@ export class ExtensionLine {
     if (block) {
       parts.push('body:');
     } else if (body?.trim()) {
-      parts.push(`body="${body.trim().replace(/"/g, '\\"')}"`);
+      parts.push(`body=${Phrase.quote(body.trim())}`);
     }
     return [
       `${indent}${lead}${parts.join(' ')}`,

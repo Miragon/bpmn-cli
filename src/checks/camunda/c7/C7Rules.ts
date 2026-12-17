@@ -127,9 +127,21 @@ export abstract class C7Rules extends CamundaRules {
       if (val === undefined || val === '' || same.filter((sibling) => this.attr(sibling, key) === val).length !== 1) {
         continue;
       }
-      return `${vendorElement.type}[${key}=${/^[\w.:-]+$/.test(val) ? val : `"${val.replace(/"/g, '\\"')}"`}]`;
+      const selectorValue = C7Rules.selectorValue(val);
+      if (selectorValue !== undefined) {
+        return `${vendorElement.type}[${key}=${selectorValue}]`;
+      }
     }
     return `${vendorElement.type}[${Math.max(0, same.indexOf(vendorElement))}]`;
+  }
+
+  // The selector syntax has no escapes: a value is bare, or wrapped in a quote it does not contain.
+  private static selectorValue(val: string): string | undefined {
+    if (/^[\w.:-]+$/.test(val)) {
+      return val;
+    }
+    const quote = ['"', "'"].find((candidate) => !val.includes(candidate));
+    return quote && `${quote}${val}${quote}`;
   }
 
   protected extHint(host: BpmnElement, owner: BpmnElement | undefined, vendorElement: BpmnElement, local: string, fix: Record<string, string> = {}): string {

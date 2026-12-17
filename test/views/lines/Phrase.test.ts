@@ -10,6 +10,10 @@ describe('Phrase', () => {
     expect(new Phrase('The "big" order').quoted).toBe('"The \\"big\\" order"');
   });
 
+  it('escapes a backslash before a quote, so the quote cannot end the phrase', () => {
+    expect(new Phrase('C:\\orders\\"big"').quoted).toBe('"C:\\\\orders\\\\\\"big\\""');
+  });
+
   it('cuts a long documentation text and marks the cut', () => {
     expect(new Phrase('a long documentation').cut(10)).toBe('a long ...');
     expect(new Phrase('short').cut(10)).toBe('short');

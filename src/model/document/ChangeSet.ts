@@ -104,7 +104,7 @@ export class ChangeSet {
   }
 
   private followRegenerated(rename: Rename): void {
-    const old = new RegExp(`(?<![A-Za-z0-9_.-])${rename.from.replace(/[.]/g, '\\.')}(?![A-Za-z0-9_.-])`, 'g');
+    const old = new RegExp(`(?<![A-Za-z0-9_.-])${rename.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9_.-])`, 'g');
     for (const entry of [...this.created, ...this.changed]) {
       if (entry.detail) {
         entry.detail = entry.detail.replace(old, rename.to);

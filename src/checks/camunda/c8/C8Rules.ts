@@ -53,7 +53,10 @@ export abstract class C8Rules extends CamundaRules {
   protected feelOf(juel: string): string {
     const match = /^\s*[$#]\{([\s\S]*)\}\s*$/.exec(juel);
     const inner = (match ? match[1]! : juel).trim();
-    const quoted = inner.replace(/'((?:[^'\\]|\\.)*)'/g, (_quote, text: string) => `"${text.replace(/"/g, '\\"')}"`);
+    const quoted = inner.replace(/'((?:[^'\\]|\\.)*)'/g, (_quote, juelText: string) => {
+      const literal = juelText.replace(/\\([\s\S])/g, '$1');
+      return `"${literal.replace(/[\\"]/g, '\\$&')}"`;
+    });
     return ` ${quoted.replace(/&&/g, 'and').replace(/\|\|/g, 'or').replace(/==/g, '=').replace(/!\s*\((?!=)/g, 'not(').replace(/!(?!=)\s*([\w.]+)/g, 'not($1)')}`;
   }
 
