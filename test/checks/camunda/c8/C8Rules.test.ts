@@ -13,7 +13,26 @@ class ConditionRule extends C8Rules {
   }
 }
 
+class FeelTranslation extends C8Rules {
+  check(): void {}
+
+  translate(juel: string): string {
+    return this.feelOf(juel);
+  }
+}
+
 describe('C8Rules', () => {
+  it.each([
+    ['a quote inside a JUEL string', `\${status == 'say "hi"'}`, ' status = "say \\"hi\\""'],
+    ['an escaped JUEL quote', `\${name == 'it\\'s'}`, ' name = "it\'s"'],
+    ['an escaped JUEL backslash before a quote', `\${path == 'C:\\\\"x"'}`, ' path = "C:\\\\\\"x\\""'],
+  ])('translates %s into a FEEL string that stays closed', async (_case, juel, feel) => {
+    const document = await Fixtures.read('engine/verdicts/c8-feel-and-deploy/000-condition-x-y.bpmn');
+    const translation = new FeelTranslation(new RuleContext(document, EngineRows.namespacesOf(document), 'zeebe'));
+
+    expect(translation.translate(juel)).toBe(feel);
+  });
+
   it('tells a FEEL condition and names a flow by its kind and id', async () => {
     const document = await Fixtures.read('engine/verdicts/c8-feel-and-deploy/000-condition-x-y.bpmn');
     const flow = document.tree.processes().flatMap((process) => document.flows.sequenceFlows(process)).find((candidate) => candidate.peek('conditionExpression'))!;
