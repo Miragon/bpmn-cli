@@ -28,8 +28,8 @@
     "packages/lint/src": { "lines": 90, "branches": 85 },
     "packages/render/src": { "lines": 90, "branches": 85 }
   },
-  "browserStartImportKilobytes": 818,
+  "browserStartImportKilobytes": 819,
   "commands": 26,
   "flagSlots": 146,
-  "guideKilobytes": 20
+  "guideKilobytes": 21
 }

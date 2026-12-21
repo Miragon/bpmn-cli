@@ -1,5 +1,5 @@
 export class ZeebeSchema {
-  static readonly VERSION = '2.0.1';
+  static readonly VERSION = '2.1.0';
   static readonly NOTICE = 'The MIT License (MIT). Copyright (c) 2020-present Camunda Services GmbH. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.';
   static readonly DESCRIPTOR: { types: unknown[]; [key: string]: unknown } = {
     "name": "zeebe",
@@ -40,6 +40,8 @@ export class ZeebeSchema {
       {"name":"TaskListeners","superClass":["Element"],"meta":{"allowedIn":["bpmn:UserTask"]},"properties":[{"name":"listeners","type":"TaskListener","isMany":true}]},
       {"name":"TaskListener","superClass":["Element"],"meta":{"allowedIn":["zeebe:TaskListeners"]},"properties":[{"name":"eventType","type":"String","isAttr":true},{"name":"retries","type":"String","isAttr":true},{"name":"type","type":"String","isAttr":true}]},
       {"name":"VersionTag","superClass":["Element"],"meta":{"allowedIn":["bpmn:Process"]},"properties":[{"name":"value","type":"String","isAttr":true}]},
+      {"name":"Case","superClass":["Element"],"meta":{"allowedIn":["bpmn:Process"]},"properties":[{"name":"title","type":"String","isAttr":true}]},
+      {"name":"Stage","superClass":["Element"],"meta":{"allowedIn":["bpmn:SubProcess"]},"properties":[{"name":"alternative","type":"Boolean","isAttr":true,"default":false}]},
       {"name":"BindingTypeSupported","isAbstract":true,"extends":["zeebe:CalledDecision","zeebe:CalledElement","zeebe:FormDefinition","zeebe:LinkedResource"],"properties":[{"name":"bindingType","isAttr":true,"type":"String","default":"latest"},{"name":"versionTag","isAttr":true,"type":"String"}]},
       {"name":"AdHoc","superClass":["Element"],"meta":{"allowedIn":["bpmn:AdHocSubProcess"]},"properties":[{"name":"activeElementsCollection","isAttr":true,"type":"String"},{"name":"outputCollection","isAttr":true,"type":"String"},{"name":"outputElement","isAttr":true,"type":"String"}]},
       {"name":"ConditionalFilter","superClass":["Element"],"meta":{"allowedIn":["bpmn:ConditionalEventDefinition"]},"properties":[{"name":"variableEvents","isAttr":true,"type":"String"}]},

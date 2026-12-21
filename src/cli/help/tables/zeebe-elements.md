@@ -29,6 +29,8 @@
 - `zeebe:taskListeners` single: [taskListener]
 - `zeebe:taskListener` in zeebe:taskListeners: eventType retries type
 - `zeebe:versionTag` single: value
+- `zeebe:case`: title
+- `zeebe:stage`: alternative
 - `zeebe:adHoc` single: activeElementsCollection outputCollection outputElement
 - `zeebe:conditionalFilter` single on `definition.`: variableEvents
 - `zeebe:agentDefinition`: agentType

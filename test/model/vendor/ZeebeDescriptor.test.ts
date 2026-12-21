@@ -11,6 +11,11 @@ describe('ZeebeDescriptor', () => {
     expect(ZEEBE.allowedOn('shoeSize', 'bpmn:Task')).toBeUndefined();
   });
 
+  it('takes the case and stage markers of the 2.1.0 schema as plain extension elements on a process and a sub-process', () => {
+    expect([ZEEBE.allowedOn('case', 'bpmn:Process'), ZEEBE.allowedOn('case', 'bpmn:SubProcess'), ZEEBE.allowedOn('stage', 'bpmn:SubProcess'), ZEEBE.allowedOn('stage', 'bpmn:Process')]).toEqual([true, false, true, false]);
+    expect([ZEEBE.nestedOnly('case'), ZEEBE.nestedOnly('stage')]).toEqual([false, false]);
+  });
+
   it('refuses an element that lives only inside another, wherever it is put', () => {
     expect(ZEEBE.allowedOn('input', 'bpmn:ServiceTask')).toBe(false);
     expect(ZEEBE.allowedOn('header', 'bpmn:UserTask')).toBe(false);
