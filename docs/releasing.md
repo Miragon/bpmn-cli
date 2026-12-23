@@ -136,7 +136,7 @@ with the version and, to only build and test the formula, `dry-run`.
 ## Notes
 
 - Requirements for the `publish` job: GitHub-hosted runner, `id-token: write`, npm 11.5.1 or later (the
-  npm that ships with Node 24 on the runner). `repository.url` in `package.json` must match `Miragon/bpmn-cli` exactly.
+  npm that ships with Node 26 on the runner). `repository.url` in `package.json` must match `Miragon/bpmn-cli` exactly.
 - npm adds a provenance attestation to every trusted publish from this public repository on its own,
   so `npm publish` needs no `--provenance`. Every version since 0.1.1 has one; only 0.1.0, the manual
   first publish, has none.
