@@ -29,20 +29,12 @@ jobs:
       - run: npm run gate
 
   # skills and .claude-plugin/marketplace.json. Validation is local: no login, no API key.
-  # Claude Code is pinned so that a new release's checks do not fail an unrelated pull request;
-  # bump it from time to time (`npm view @anthropic-ai/claude-code dist-tags`).
+  # The action pins Claude Code, and Dependabot updates it with the action.
   plugin:
     runs-on: ubuntu-latest
-    env:
-      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-      - run: npm install -g @anthropic-ai/claude-code@2.1.296
-      - run: claude plugin validate --strict skills
-      - run: claude plugin validate --strict .
+      - uses: Miragon/actions/validate-plugins@55d8928074c014e92dc1446023b7e00a6da3e7e5 # v1.1.0
 
   # The corporate identity: brand-lint finds no hard violation in the docs and the README (rules
   # and exceptions in .miragon/brand.json). It comes from Miragon/corporate-identity, a private
