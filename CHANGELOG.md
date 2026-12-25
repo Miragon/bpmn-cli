@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/Miragon/bpmn-cli/compare/v0.11.0...v0.11.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump vite override to 6.4.6 (GHSA-p4f5-76q4-ffq7) ([#236](https://github.com/Miragon/bpmn-cli/issues/236)) ([96cfda9](https://github.com/Miragon/bpmn-cli/commit/96cfda990213c027969951bfbb27bfde6944322b))
+
 ## [0.11.0](https://github.com/Miragon/bpmn-cli/compare/v0.10.0...v0.11.0) (2026-12-17)
 
 
