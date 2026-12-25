@@ -208,7 +208,7 @@ Exit codes: 0 ok, 1 usage, 2 model/validation error, 3 layout, 4 file/parse,
   names it).
 - `split` (apply only): gateway + branches + join in one op.
 
-Details, every op key and worked batches: [reference/ops.md](reference/ops.md).
+Details, every op key and worked batches: [references/ops.md](references/ops.md).
 
 ## Layout
 
@@ -247,7 +247,7 @@ bpmn space order-to-cash.bpmn --below lane_sales
 bpmn place order-to-cash.bpmn --branch flow_orderOkToSendRejection --below userTask_checkOrder --dry-run
 ```
 
-Every command and fix: [reference/formatting.md](reference/formatting.md).
+Every command and fix: [references/formatting.md](references/formatting.md).
 
 ## Camunda 7 and Camunda 8
 
@@ -257,11 +257,11 @@ Every command and fix: [reference/formatting.md](reference/formatting.md).
 - Camunda 7: attributes via `set` with the `camunda:` prefix; attributes of
   nested elements via `definition.` / `loop.` / `condition.` keys; extension
   elements via `ext add` (child types are filed into their container):
-  [reference/camunda7.md](reference/camunda7.md).
+  [references/camunda7.md](references/camunda7.md).
 - Camunda 8: implementation details are zeebe extension elements via `ext add`
   (`zeebe:taskDefinition`, `zeebe:input` / `zeebe:output`, `zeebe:header`,
   `zeebe:assignmentDefinition`, `zeebe:subscription`, ...); FEEL values start
-  with `=`: [reference/camunda8.md](reference/camunda8.md).
+  with `=`: [references/camunda8.md](references/camunda8.md).
 - `bpmn validate` runs the platform profile: every `W_C7_DEPLOY_*` /
   `W_C8_DEPLOY_*` finding means the engine refuses the file - fix all of them
   (the hint is the command) before you call a model deployable.
@@ -289,8 +289,8 @@ More codes: `bpmn guide errors`.
 
 ## Reference files
 
-- [reference/ops.md](reference/ops.md) - batch format, placement, kinds and triggers, set keys, split, aliases
-- [reference/formatting.md](reference/formatting.md) - reading and rendering the drawing, format commands, selectors
-- [reference/camunda7.md](reference/camunda7.md) - Camunda 7 / CIB seven / Operaton recipes and the C7 profile
-- [reference/camunda8.md](reference/camunda8.md) - Camunda 8 (Zeebe) recipes and the C8 profile
-- [reference/recipes.md](reference/recipes.md) - complete sessions: order-to-cash from scratch in one batch, a safe change to a drawn model, review feedback, a C7 external task, a C8 job worker
+- [references/ops.md](references/ops.md) - batch format, placement, kinds and triggers, set keys, split, aliases
+- [references/formatting.md](references/formatting.md) - reading and rendering the drawing, format commands, selectors
+- [references/camunda7.md](references/camunda7.md) - Camunda 7 / CIB seven / Operaton recipes and the C7 profile
+- [references/camunda8.md](references/camunda8.md) - Camunda 8 (Zeebe) recipes and the C8 profile
+- [references/recipes.md](references/recipes.md) - complete sessions: order-to-cash from scratch in one batch, a safe change to a drawn model, review feedback, a C7 external task, a C8 job worker

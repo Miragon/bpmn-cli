@@ -23,7 +23,7 @@ marketplace under `/plugin` > Marketplaces.
 The skill runs `bpmn` when it is on `PATH`, else `npx -y @miragon/bpmn-cli@<version>` with the
 version of this plugin (Node 24+). It pre-approves only those two commands.
 
-- `bpmn/SKILL.md` - the standing rules and the core loop; `bpmn/reference/` - batch
+- `bpmn/SKILL.md` - the standing rules and the core loop; `bpmn/references/` - batch
   format, formatting, Camunda 7, Camunda 8, complete recipes and the way from the CLI of 0.9 and earlier,
   loaded when needed
 - `evals/` - the eval suite (`claude plugin eval`), see [evals/README.md](evals/README.md)
@@ -52,7 +52,7 @@ version of this plugin (Node 24+). It pre-approves only those two commands.
   the skill tells Claude to pass `--no-lint-config` in a repository the user does not trust.
   `.bpmn-render/` in the working directory is scratch: delete it or add it to `.gitignore`.
 - **Progressive disclosure** - `SKILL.md` holds the rules (about 480 tokens always loaded, about
-  6.3k when it fires); `reference/` has the batch format, formatting and rendering, Camunda 7,
+  6.3k when it fires); `references/` has the batch format, formatting and rendering, Camunda 7,
   Camunda 8 and complete recipes; for everything else the skill sends Claude
   to `bpmn guide <topics>`, so the CLI's own documentation stays the single source.
 
