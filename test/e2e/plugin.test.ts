@@ -24,7 +24,7 @@ const SKILL = join(PLUGIN, 'bpmn');
 const EVALS = join(PLUGIN, 'evals');
 const HELP_FOLDERS = ['guide', 'project', 'tables'];
 const REFERENCES = ['ops.md', 'formatting.md', 'camunda7.md', 'camunda8.md'];
-const RECIPES = join(SKILL, 'reference', 'recipes.md');
+const RECIPES = join(SKILL, 'references', 'recipes.md');
 const PROMPT_KEYS = new Set(['schema_version', 'name', 'description', 'tags', 'plugins', 'runs', 'expected_outcome', 'model', 'max_turns', 'timeout_seconds', 'allowed_tools', 'append_system_prompt', 'env']);
 const GRADER_TYPES = new Set(['regex', 'tool_used', 'tool_order', 'file_exists', 'llm', 'baseline']);
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string; dependencies: Record<string, string> };
@@ -141,7 +141,7 @@ function frontmatter(text: string): { data: Record<string, unknown>; body: strin
 }
 
 function skillFiles(): string[] {
-  return [join(SKILL, 'SKILL.md'), ...readdirSync(join(SKILL, 'reference')).map((name) => join(SKILL, 'reference', name))];
+  return [join(SKILL, 'SKILL.md'), ...readdirSync(join(SKILL, 'references')).map((name) => join(SKILL, 'references', name))];
 }
 
 function pngSizeOf(file: string): number[] {
@@ -197,7 +197,7 @@ describe('the npm package', () => {
     const paths = tarballs.find(({ name }) => name === '@miragon/bpmn-cli')!.files.map(({ path }) => path);
 
     expect(paths).toContain('skills/bpmn/SKILL.md');
-    expect(paths).toContain('skills/bpmn/reference/ops.md');
+    expect(paths).toContain('skills/bpmn/references/ops.md');
     expect(paths).toContain('skills/.claude-plugin/plugin.json');
     expect(paths.filter((path) => path.startsWith('skills/evals/'))).toEqual([]);
     expect(paths).not.toContain('skills/README.md');
@@ -234,10 +234,10 @@ describe('the skill', () => {
     }
   }, SLOW);
 
-  it.each(REFERENCES)('runs the examples of reference/%s on the models the recipes build', (reference) => {
+  it.each(REFERENCES)('runs the examples of references/%s on the models the recipes build', (reference) => {
     const folder = recipesFolder(`reference-${reference}`);
 
-    bashBlocks(join(SKILL, 'reference', reference)).forEach((block) => runBlock(block, folder));
+    bashBlocks(join(SKILL, 'references', reference)).forEach((block) => runBlock(block, folder));
   }, SLOW);
 
   it("runs its batch and its format examples on recipe 1's model", () => {

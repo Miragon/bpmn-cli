@@ -158,7 +158,7 @@ bpmn show payment.bpmn serviceTask_chargeCreditCard
   comes from the name; the result line `created error ...` names it), which the
   external task's `camunda:errorEventDefinition` references with `errorRef`, so
   that op comes after the boundary event.
-- Details and more Camunda 7 settings: reference/camunda7.md.
+- Details and more Camunda 7 settings: references/camunda7.md.
 
 ## 5. Camunda 8: job worker with mappings, headers and a message
 
@@ -188,4 +188,4 @@ bpmn show shipping.bpmn --around serviceTask_createShippingLabel --depth 1
 - The receive task creates the message from its name (`message_<name>`); `refAs` names it in the batch, so the subscription's
   correlation key goes on that message without guessing its id.
 - New user tasks of a Camunda 8 file are Camunda user tasks (`zeebe:userTask`).
-- Details and more Camunda 8 settings: reference/camunda8.md.
+- Details and more Camunda 8 settings: references/camunda8.md.

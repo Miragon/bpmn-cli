@@ -44,7 +44,7 @@ function unknownNames(text: string, { flagsOf, anyFlag }: Names): string[] {
 }
 
 function skillText(): string {
-  const reference = join(SKILL, 'reference');
+  const reference = join(SKILL, 'references');
   const files = [join(SKILL, 'SKILL.md'), ...readdirSync(reference).map((name) => join(reference, name))];
   return files.map((file) => readFileSync(file, 'utf8')).join('\n');
 }
