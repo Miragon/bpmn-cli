@@ -34,8 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Miragon/actions/validate-plugins@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
-      - uses: Miragon/actions/validate-skills@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+      - uses: Miragon/actions/validate-claude-code-plugins@8db3225f943f899fcbb06047122f94fea02f5ad0 # v1.3.0
+      - uses: Miragon/actions/validate-agent-skills@8db3225f943f899fcbb06047122f94fea02f5ad0 # v1.3.0
         if: ${{ !cancelled() }}
 
   # The corporate identity: brand-lint finds no hard violation in the docs and the README (rules
